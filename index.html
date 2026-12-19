@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#171614">
-  <meta name="description" content="Plantilla editable de invitación de boda en Guadalajara.">
-  <meta property="og:title" content="Nuestra boda · Invitación de ejemplo">
-  <meta property="og:description" content="Una invitación de ejemplo con fecha, lugares y cuenta regresiva.">
+  <meta name="description" content="Invitación de boda en Guadalajara, Jalisco.">
+  <meta property="og:title" content="Nuestra boda">
+  <meta property="og:description" content="Guadalajara, Jalisco.">
   <meta property="og:image" content="assets/pareja-portada.webp">
-  <title>Nuestra boda · Invitación de ejemplo</title>
+  <title>Nuestra boda</title>
   <style>
     :root {
       color-scheme: light;
@@ -80,11 +80,8 @@
     .place-kind { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
     .place h3 { margin: 9px 0 11px; font: 400 25px/1.2 var(--serif); letter-spacing: -.025em; }
     .place address { color: var(--muted); font-size: 13px; font-style: normal; }
-    .place-meta { margin-top: 12px; color: var(--muted); font-size: 11px; }
     .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
     .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .credit { padding: 11px 18px; background: #efebe5; color: #5f5a54; font-size: 10px; line-height: 1.55; }
-    .credit a { text-underline-offset: 2px; }
 
     .salon-visual { position: relative; display: grid; min-height: 320px; place-items: center; overflow: hidden; background: #e8e3da; text-align: center; }
     .salon-visual::before, .salon-visual::after { position: absolute; width: 220px; height: 220px; border: 1px solid #bcb5aa; border-radius: 50%; content: ""; }
@@ -121,9 +118,15 @@
     .rsvp h2 { margin: 10px 0; }
     .rsvp p { max-width: 540px; margin: 0 auto; color: rgba(255,255,255,.8); font-size: 14px; }
     .rsvp .editable { margin-top: 13px; color: rgba(255,255,255,.62); font-size: 11px; }
-    .footer { padding: 22px 18px 30px; background: var(--paper); color: var(--muted); font-size: 10px; text-align: center; }
-    .footer p { margin: 5px 0; }
-    .footer strong { color: var(--ink); font-weight: 600; }
+    .footer { padding: 0 0 22px; background: var(--paper); color: var(--muted); font-size: 10px; text-align: center; }
+    .footer-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; border-block: 1px solid var(--line); }
+    .footer-option { min-width: 0; padding: 15px 10px; }
+    .footer-option + .footer-option { border-left: 1px solid var(--line); }
+    .footer-option-label { display: block; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .footer-option-value { display: block; margin-top: 4px; }
+    .footer-credits { padding: 18px 20px 0; }
+    .footer-credits p { max-width: 900px; margin: 6px auto; line-height: 1.6; }
+    .footer-credits a { text-underline-offset: 2px; }
 
     html.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
     .reveal { transition: opacity .7s ease, transform .7s ease; }
@@ -172,6 +175,11 @@
       .family + .family { border-left: 0; border-top: 1px solid var(--line); }
       .family { padding-block: 18px; }
       .rsvp { padding: 47px 19px 51px; }
+      .footer-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-option + .footer-option { border-left: 0; }
+      .footer-option:nth-child(even) { border-left: 1px solid var(--line); }
+      .footer-option:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .footer-credits { padding-inline: 18px; }
     }
     @media (max-width: 360px) {
       .hero-header { width: calc(100% - 28px); }
@@ -204,7 +212,7 @@
         </nav>
       </header>
       <div class="hero-content">
-        <div class="hero-kicker">Invitación editable · Guadalajara</div>
+        <div class="hero-kicker">Guadalajara · Jalisco</div>
         <h1 id="hero-title"><span>Nuestra</span><span>boda</span></h1>
         <p class="hero-date"><time datetime="2027-04-17T17:30:00-06:00">Sábado · 17 de abril de 2027</time></p>
         <div class="countdown" id="countdown" aria-label="Cuenta regresiva para la ceremonia">
@@ -253,7 +261,6 @@
             <address>C. Manuel López Cotilla 935, Col. Americana,<br> C. P. 44160, Guadalajara, Jalisco.</address>
             <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Templo+Expiatorio+del+Sant%C3%ADsimo+Sacramento+Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="credit">Foto adaptada para web: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Conversión a WebP; esta adaptación se comparte bajo la misma licencia.</div>
         </article>
         <article class="place reveal">
           <div class="salon-visual" role="img" aria-label="Gráfico decorativo de muestra para el Salón Cuatro Estaciones; no es una fotografía del lugar">
@@ -267,8 +274,6 @@
             <div class="place-kind">Recepción · 8:00 p. m.</div>
             <h3>Salón Cuatro Estaciones</h3>
             <address>Quinta Real Guadalajara<br>Av. México 2727, Vallarta Norte,<br>C. P. 44690, Guadalajara, Jalisco.</address>
-            <div class="place-meta">Capacidad de referencia: hasta 60 personas en montaje banquete.</div>
-            <a class="text-link" href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">Ver salón en el sitio oficial <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -301,14 +306,22 @@
     <section class="rsvp reveal" id="confirmacion" aria-labelledby="rsvp-titulo">
       <div class="eyebrow">Nos encantará verte</div>
       <h2 id="rsvp-titulo">¿Nos acompañas?</h2>
-      <p>Por favor confirma antes del 3 de abril de 2027.</p>
-      <p class="editable">Canal de confirmación: agrega aquí teléfono, correo o enlace.</p>
+      <p class="editable">Fecha límite para confirmar: agregar fecha.</p>
+      <p class="editable">Canal de confirmación: agregar teléfono, correo o enlace.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p><strong>Plantilla editable · fecha y datos de muestra.</strong> Referencia de organización: 30 invitaciones · hasta 60 asistentes.</p>
-    <p>Personaliza los nombres, el canal RSVP y las opciones antes de reutilizarla.</p>
+    <div class="wrap footer-options" aria-label="Espacios opcionales para completar">
+      <div class="footer-option"><span class="footer-option-label">Código de vestimenta</span><span class="footer-option-value">Agregar si aplica</span></div>
+      <div class="footer-option"><span class="footer-option-label">Mesa de regalos</span><span class="footer-option-value">Agregar si aplica</span></div>
+      <div class="footer-option"><span class="footer-option-label">Transporte</span><span class="footer-option-value">Agregar si aplica</span></div>
+      <div class="footer-option"><span class="footer-option-label">Notas</span><span class="footer-option-value">Agregar si aplica</span></div>
+    </div>
+    <div class="footer-credits">
+      <p>Foto del Templo Expiatorio del Santísimo Sacramento: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA · ficha de la imagen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptación a WebP; compartir bajo la misma licencia.</p>
+      <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>.</p>
+    </div>
   </footer>
 
   <script>
