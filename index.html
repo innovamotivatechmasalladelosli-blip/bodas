@@ -124,6 +124,10 @@
     .carousel-stage { position: relative; width: 100%; height: clamp(300px, 65svh, 700px); min-height: 260px; overflow: visible; perspective: 1500px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
     .carousel-stage::before { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(72vw, 760px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(225,233,247,.66) 0%, rgba(240,244,250,.38) 43%, rgba(248,250,252,0) 72%); filter: blur(30px); transform: translate(-50%,-50%); pointer-events: none; content: ""; }
     .carousel-slide { position: absolute; z-index: 1; top: 50%; left: 50%; display: block; box-sizing: content-box; width: min(46vw, 410px, 40svh); height: auto; min-height: 0; aspect-ratio: 1142 / 1600; padding: 8px 8px 12px; overflow: visible; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 24px 52px rgba(32,44,62,.17), 0 3px 12px rgba(32,44,62,.08); backface-visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .78s cubic-bezier(.2,.72,.18,1), opacity .65s ease, filter .65s ease, visibility .65s; cursor: zoom-in; }
+    .gallery-dialog[open] .carousel-slide { animation: photo-suspend 7.6s ease-in-out var(--float-delay, 0s) infinite; }
+    .carousel-slide:nth-child(3n + 2) { --float-delay: -2.4s; }
+    .carousel-slide:nth-child(3n + 3) { --float-delay: -4.8s; }
+    @keyframes photo-suspend { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
     .carousel-slide img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border: 0; border-radius: 1px; background: transparent; object-fit: contain; }
     .carousel-slide[data-gallery-slide="0"] { width: min(46vw, 650px, 72svh); aspect-ratio: 1600 / 1142; }
     .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(80px, 320px); align-items: center; justify-content: space-between; gap: 12px 24px; width: min(100%, 1280px); margin-inline: auto; }
@@ -256,6 +260,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       html.js .reveal:not(.is-visible) { opacity: 1; transform: none; }
       .carousel-stage { perspective: none; }
+      .gallery-dialog[open] .carousel-slide { animation: none !important; translate: none !important; }
       .carousel-slide { transform: translate3d(-50%, -50%, 0) !important; }
       .carousel-slide:not(.is-active) { opacity: 0 !important; visibility: hidden !important; }
     }
