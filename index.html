@@ -105,22 +105,35 @@
     .gallery-more-wrap { display: flex; justify-content: center; margin-top: 24px; }
     .gallery-more { min-height: 46px; padding: 12px 24px; border: 1px solid #827b71; background: transparent; color: var(--ink); font: 600 9px/1.2 var(--sans); letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: transform .25s ease, background .25s ease, color .25s ease; }
     .gallery-more:hover { transform: translateY(-2px); background: var(--ink); color: var(--white); }
-    .gallery-more:focus-visible, .carousel-control:focus-visible, .photo-dialog-close:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-    .carousel-panel[hidden] { display: none; }
-    .carousel-panel.is-open { margin-top: 30px; animation: gallery-open .65s cubic-bezier(.2,.72,.18,1) both; }
-    @keyframes gallery-open { from { opacity: 0; transform: translateY(18px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .carousel-stage { position: relative; width: 100%; height: clamp(340px, 68svh, 690px); min-height: 320px; overflow: hidden; background: #201f1d; }
-    .carousel-slide { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 10px; border: 0; background: transparent; opacity: 0; visibility: hidden; transform: translateX(24px) scale(.985); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.72,.18,1), visibility .6s; cursor: zoom-in; }
-    .carousel-stage.is-reversing .carousel-slide { transform: translateX(-24px) scale(.985); }
-    .carousel-slide.is-active, .carousel-stage.is-reversing .carousel-slide.is-active { z-index: 1; opacity: 1; visibility: visible; transform: translateX(0) scale(1); }
-    .carousel-slide img { width: 100%; height: 100%; object-fit: contain; }
-    .carousel-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; }
-    .carousel-control { min-width: 44px; min-height: 44px; padding: 0 13px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 10px/1 var(--sans); cursor: pointer; transition: background .2s ease, color .2s ease; }
-    .carousel-control:hover { background: var(--ink); color: var(--white); }
-    .carousel-control span { font-size: 17px; }
-    .carousel-count { min-width: 54px; color: var(--muted); font: 15px/1 var(--serif); text-align: center; font-variant-numeric: tabular-nums; }
-    .carousel-toggle { min-width: 88px; margin-left: 8px; }
-    .carousel-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; text-align: center; }
+    .gallery-more:focus-visible, .gallery-control:focus-visible, .gallery-arrow:focus-visible, .photo-dialog-close:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .gallery-dialog { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: #171614; color: var(--paper); }
+    .gallery-dialog::backdrop { background: #11100f; }
+    .gallery-dialog[open] { display: block; animation: gallery-page-enter .48s cubic-bezier(.2,.72,.18,1) both; }
+    @keyframes gallery-page-enter { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+    .gallery-dialog-content { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(10px, 2vh, 22px); width: 100%; height: 100%; padding: max(28px, env(safe-area-inset-top)) clamp(22px, 4.2vw, 64px) max(24px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 48%, #2a2825 0%, #1a1917 52%, #11100f 100%); }
+    .gallery-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; width: min(100%, 1280px); margin-inline: auto; }
+    .gallery-dialog-kicker { margin: 0 0 8px; color: rgba(251,249,245,.55); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .gallery-dialog-title { margin: 0; color: var(--paper); font: 400 clamp(30px, 4vw, 46px)/1.02 var(--serif); letter-spacing: -.04em; }
+    .gallery-control { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 15px; border: 1px solid rgba(251,249,245,.34); background: rgba(255,255,255,.025); color: var(--paper); font: 600 9px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .22s ease, border-color .22s ease, transform .22s ease; }
+    .gallery-control:hover { transform: translateY(-1px); border-color: rgba(251,249,245,.68); background: rgba(255,255,255,.08); }
+    .gallery-close-mark { font: 400 21px/1 var(--sans); }
+    .gallery-scene { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: clamp(8px, 2vw, 24px); width: min(100%, 1320px); min-height: 0; margin-inline: auto; }
+    .gallery-arrow { position: relative; z-index: 30; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(251,249,245,.35); border-radius: 50%; background: rgba(255,255,255,.025); color: var(--paper); cursor: pointer; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+    .gallery-arrow:hover { transform: scale(1.06); border-color: rgba(251,249,245,.72); background: rgba(255,255,255,.09); }
+    .gallery-arrow span { font: 300 22px/1 var(--sans); }
+    .carousel-stage { position: relative; width: 100%; height: clamp(300px, 61svh, 680px); min-height: 280px; overflow: visible; perspective: 1500px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
+    .carousel-slide { position: absolute; top: 50%; left: 50%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: min(46vw, 600px); height: min(57svh, 630px); min-height: 260px; padding: 12px; border: 1px solid rgba(255,255,255,.17); border-radius: 5px; background: rgba(255,255,255,.035); box-shadow: 0 26px 75px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.22); backface-visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .78s cubic-bezier(.2,.72,.18,1), opacity .65s ease, filter .65s ease, visibility .65s; cursor: zoom-in; }
+    .carousel-slide img { width: 100%; height: 100%; min-width: 0; min-height: 0; border: 1px solid rgba(255,255,255,.08); border-radius: 2px; background: #201f1d; object-fit: contain; }
+    .carousel-slide[data-gallery-slide="0"] { width: min(46vw, 600px, 72svh); height: auto; min-height: 0; aspect-ratio: 1600 / 1142; }
+    .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(80px, 320px) auto; align-items: center; justify-content: space-between; gap: 18px; width: min(100%, 1280px); margin-inline: auto; }
+    .carousel-count { display: flex; align-items: baseline; gap: 7px; min-width: 72px; color: rgba(251,249,245,.55); font: 13px/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .carousel-count strong { color: var(--paper); font: 400 30px/1 var(--serif); }
+    .gallery-progress { width: min(100%, 320px); height: 1px; justify-self: center; overflow: hidden; background: rgba(251,249,245,.2); }
+    .gallery-progress span { display: block; width: 12.5%; height: 100%; background: var(--paper); transition: width .4s ease; }
+    .gallery-rotation-control { min-width: 116px; }
+    .gallery-rotation-control[hidden] { display: none; }
+    .gallery-rotation-control span:first-child { font: 500 13px/1 var(--sans); letter-spacing: 0; }
+    .carousel-note { grid-column: 1 / -1; margin: 0; color: rgba(251,249,245,.52); font-size: 9px; line-height: 1.5; text-align: center; }
     .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .photo-dialog { width: min(96vw, 1300px); max-width: none; max-height: 96svh; margin: auto; padding: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); background: #161513; color: var(--white); }
     .photo-dialog::backdrop { background: rgba(12,12,11,.9); }
@@ -197,11 +210,25 @@
       .gallery-head p { margin-top: 10px; }
       .gallery-grid { gap: 10px; }
       .gallery-more-wrap { margin-top: 19px; }
-      .carousel-panel.is-open { margin-top: 22px; }
-      .carousel-stage { height: min(68svh, 560px); min-height: 320px; }
-      .carousel-slide { padding: 6px; }
-      .carousel-controls { gap: 7px; flex-wrap: wrap; }
-      .carousel-toggle { margin-left: 2px; }
+      .gallery-dialog-content { gap: 8px; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }
+      .gallery-dialog-head { gap: 8px; }
+      .gallery-dialog-kicker { margin-bottom: 6px; font-size: 7px; }
+      .gallery-dialog-title { font-size: 30px; }
+      .gallery-close { min-height: 40px; padding-inline: 11px; font-size: 8px; }
+      .gallery-close-mark { font-size: 19px; }
+      .gallery-scene { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 4px; }
+      .gallery-arrow { width: 40px; height: 40px; }
+      .gallery-arrow span { font-size: 18px; }
+      .carousel-stage { height: min(61svh, 560px); min-height: 260px; }
+      .carousel-slide { width: min(62vw, 560px); height: min(57svh, 520px); min-height: 240px; padding: 8px; }
+      .carousel-slide[data-gallery-slide="0"] { width: min(72vw, 560px, 72svh); }
+      .gallery-dialog-footer { grid-template-columns: auto minmax(30px, 1fr) auto; gap: 7px; }
+      .carousel-count { min-width: 57px; gap: 5px; font-size: 10px; }
+      .carousel-count strong { font-size: 26px; }
+      .gallery-progress { width: 100%; }
+      .gallery-control { min-height: 42px; padding-inline: 10px; font-size: 8px; }
+      .gallery-rotation-control { min-width: 92px; }
+      .carousel-note { margin-top: 2px; font-size: 8px; }
       .photo-dialog { width: 100vw; max-height: 100svh; padding: 10px; border: 0; }
       .photo-dialog-image { max-width: 100%; max-height: calc(100svh - 20px); }
       .photo-dialog-close { top: 11px; right: 11px; }
@@ -228,6 +255,9 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       html.js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+      .carousel-stage { perspective: none; }
+      .carousel-slide { transform: translate3d(-50%, -50%, 0) !important; }
+      .carousel-slide:not(.is-active) { opacity: 0 !important; visibility: hidden !important; }
     }
   </style>
 </head>
@@ -324,27 +354,7 @@
           <figure class="gallery-card"><button class="gallery-photo-button" type="button" data-photo-button aria-haspopup="dialog"><img src="assets/pareja-blanco-y-negro.webp" alt="Retrato completo en blanco y negro de la pareja durante su sesión" width="1142" height="1600" loading="lazy" decoding="async"></button></figure>
         </div>
         <div class="gallery-more-wrap">
-          <button class="gallery-more" id="gallery-more" type="button" aria-expanded="false" aria-controls="gallery-more-photos">Ver más fotos</button>
-        </div>
-        <div class="carousel-panel" id="gallery-more-photos" hidden>
-          <div class="carousel-stage" id="carousel-stage" role="region" aria-label="Carrusel de fotos de la sesión de pareja" aria-roledescription="carrusel">
-            <button class="carousel-slide is-active" type="button" data-photo-button aria-label="Ampliar foto 1 de 8" aria-hidden="false" aria-roledescription="diapositiva"><img src="assets/sesion/sesion-01.webp" alt="Foto 1 de la sesión de pareja, en formato horizontal" width="1600" height="1142" loading="eager" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 2 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-02.webp" alt="Foto 2 de la sesión de pareja, junto a una puerta de madera" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 3 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-03.webp" alt="Foto 3 de la sesión de pareja, de espaldas en un interior" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 4 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-04.webp" alt="Foto 4 de la sesión de pareja, retrato cercano" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 5 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-05.webp" alt="Foto 5 de la sesión de pareja, juntos en un corredor" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 6 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-06.webp" alt="Foto 6 de la sesión de pareja, en una escalinata" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 7 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-07.webp" alt="Foto 7 de la sesión de pareja, posando juntos" width="1142" height="1600" loading="lazy" decoding="async"></button>
-            <button class="carousel-slide" type="button" data-photo-button aria-label="Ampliar foto 8 de 8" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-08.webp" alt="Foto 8 de la sesión de pareja al aire libre" width="1142" height="1600" loading="lazy" decoding="async"></button>
-          </div>
-          <div class="carousel-controls" role="group" aria-label="Controles del carrusel">
-            <button class="carousel-control" id="carousel-prev" type="button" aria-label="Foto anterior"><span aria-hidden="true">←</span></button>
-            <span class="carousel-count" id="carousel-count" aria-hidden="true">01 / 08</span>
-            <button class="carousel-control" id="carousel-next" type="button" aria-label="Foto siguiente"><span aria-hidden="true">→</span></button>
-            <button class="carousel-control carousel-toggle" id="carousel-toggle" type="button" aria-label="Pausar rotación">Pausar</button>
-          </div>
-          <p class="carousel-note">Toca una foto para verla enfocada; la rotación se detendrá.</p>
-          <p class="visually-hidden" id="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
+          <button class="gallery-more" id="gallery-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gallery-dialog">Ver más fotos</button>
         </div>
       </div>
     </section>
@@ -380,6 +390,39 @@
       <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>.</p>
     </div>
   </footer>
+
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title" aria-describedby="gallery-dialog-description">
+    <div class="gallery-dialog-content">
+      <header class="gallery-dialog-head">
+        <div>
+          <p class="gallery-dialog-kicker">Galería · 8 fotografías</p>
+          <h2 class="gallery-dialog-title" id="gallery-dialog-title">Nuestra sesión</h2>
+        </div>
+        <button class="gallery-control gallery-close" id="gallery-close" type="button" aria-label="Cerrar galería y volver a la invitación"><span class="gallery-close-mark" aria-hidden="true">×</span><span>Cerrar</span></button>
+      </header>
+      <div class="gallery-scene">
+        <button class="gallery-arrow" id="carousel-prev" type="button" aria-label="Foto anterior" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span></button>
+        <div class="carousel-stage" id="carousel-stage" role="region" aria-label="Carrusel tridimensional de fotos de la sesión" aria-roledescription="carrusel">
+          <button class="carousel-slide" type="button" data-gallery-slide="0" aria-label="Foto 1 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-01.webp" alt="Foto 1 de la sesión de pareja, en formato horizontal" width="1600" height="1142" loading="eager" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="1" aria-label="Foto 2 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-02.webp" alt="Foto 2 de la sesión de pareja, junto a una puerta de madera" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="2" aria-label="Foto 3 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-03.webp" alt="Foto 3 de la sesión de pareja, de espaldas en un interior" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="3" aria-label="Foto 4 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-04.webp" alt="Foto 4 de la sesión de pareja, retrato cercano" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="4" aria-label="Foto 5 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-05.webp" alt="Foto 5 de la sesión de pareja, juntos en un corredor" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="5" aria-label="Foto 6 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-06.webp" alt="Foto 6 de la sesión de pareja, en una escalinata" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="6" aria-label="Foto 7 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-07.webp" alt="Foto 7 de la sesión de pareja, posando juntos" width="1142" height="1600" loading="lazy" decoding="async"></button>
+          <button class="carousel-slide" type="button" data-gallery-slide="7" aria-label="Foto 8 de 8; abrir a detalle" aria-hidden="true" aria-roledescription="diapositiva" tabindex="-1"><img src="assets/sesion/sesion-08.webp" alt="Foto 8 de la sesión de pareja al aire libre" width="1142" height="1600" loading="lazy" decoding="async"></button>
+        </div>
+        <button class="gallery-arrow" id="carousel-next" type="button" aria-label="Foto siguiente" aria-keyshortcuts="ArrowRight"><span aria-hidden="true">→</span></button>
+      </div>
+      <div class="gallery-dialog-footer">
+        <p class="carousel-count" id="carousel-count" aria-live="off"><strong>01</strong><span>/ 08</span></p>
+        <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
+        <button class="gallery-control gallery-rotation-control" id="carousel-toggle" type="button" aria-label="Pausar rotación automática"><span aria-hidden="true">Ⅱ</span><span id="carousel-toggle-label">Pausar</span></button>
+        <p class="carousel-note" id="gallery-dialog-description">Desliza o usa ← → para navegar. Toca la foto central para ampliarla. Esc o «Cerrar» vuelve a la invitación.</p>
+        <p class="visually-hidden" id="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada" aria-describedby="photo-dialog-description">
     <div class="photo-dialog-frame">
@@ -432,90 +475,141 @@
     }
 
     const galleryMoreButton = document.getElementById('gallery-more');
-    const carouselPanel = document.getElementById('gallery-more-photos');
+    const galleryDialog = document.getElementById('gallery-dialog');
+    const galleryCloseButton = document.getElementById('gallery-close');
     const carouselStage = document.getElementById('carousel-stage');
-    const carouselSlides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const carouselSlides = Array.from(document.querySelectorAll('[data-gallery-slide]'));
     const carouselCount = document.getElementById('carousel-count');
+    const carouselCurrent = carouselCount.querySelector('strong');
     const carouselAnnouncement = document.getElementById('carousel-announcement');
+    const galleryProgressFill = document.getElementById('gallery-progress-fill');
     const carouselToggle = document.getElementById('carousel-toggle');
+    const carouselToggleLabel = document.getElementById('carousel-toggle-label');
     const photoDialog = document.getElementById('photo-dialog');
     const photoDialogImage = document.getElementById('photo-dialog-image');
     const photoDialogClose = document.getElementById('photo-dialog-close');
     let activeCarouselIndex = 0;
     let carouselTimer = null;
     let carouselPlaying = false;
-    let carouselOpen = false;
     let lastPhotoButton = null;
+    let swipeStart = null;
+    let suppressSlideClick = false;
 
     if (prefersReducedMotion) carouselToggle.hidden = true;
 
-    function showCarouselSlide(index, direction = 1, announce = false) {
+    function showCarouselSlide(index, announce = false) {
       activeCarouselIndex = (index + carouselSlides.length) % carouselSlides.length;
-      carouselStage.classList.toggle('is-reversing', direction < 0);
+      const compact = window.matchMedia('(max-width: 640px)').matches;
+      const cardWidth = Math.min(window.innerWidth * (compact ? .62 : .46), compact ? 560 : 600);
       carouselSlides.forEach((slide, slideIndex) => {
-        const active = slideIndex === activeCarouselIndex;
+        let offset = slideIndex - activeCarouselIndex;
+        if (offset > carouselSlides.length / 2) offset -= carouselSlides.length;
+        if (offset < -carouselSlides.length / 2) offset += carouselSlides.length;
+        const distance = Math.abs(offset);
+        const active = distance === 0;
+        const visible = distance <= 2;
+        const shift = offset === 0 ? 0 : Math.sign(offset) * cardWidth * (distance === 1 ? .72 : 1.18);
+        const depth = active ? 110 : -100 - distance * 70;
+        const rotation = offset * -19;
+        const scale = active ? 1 : distance === 1 ? .87 : .75;
+        const opacity = active ? 1 : distance === 1 ? .78 : distance === 2 ? .28 : 0;
+        slide.style.setProperty('--shift', `${shift}px`);
+        slide.style.setProperty('--depth', `${depth}px`);
+        slide.style.setProperty('--rotation', `${rotation}deg`);
+        slide.style.setProperty('--scale', String(scale));
+        slide.style.opacity = String(opacity);
+        slide.style.visibility = visible ? 'visible' : 'hidden';
+        slide.style.zIndex = String(10 - distance);
+        slide.style.pointerEvents = distance <= 1 ? 'auto' : 'none';
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', String(!active));
         slide.tabIndex = active ? 0 : -1;
       });
-      carouselCount.textContent = `${String(activeCarouselIndex + 1).padStart(2, '0')} / ${String(carouselSlides.length).padStart(2, '0')}`;
+      carouselCurrent.textContent = String(activeCarouselIndex + 1).padStart(2, '0');
+      carouselCount.setAttribute('aria-label', `Foto ${activeCarouselIndex + 1} de ${carouselSlides.length}`);
+      galleryProgressFill.style.width = `${((activeCarouselIndex + 1) / carouselSlides.length) * 100}%`;
       if (announce) carouselAnnouncement.textContent = `Foto ${activeCarouselIndex + 1} de ${carouselSlides.length}`;
-      const nextImage = carouselSlides[(activeCarouselIndex + 1) % carouselSlides.length].querySelector('img');
-      if (nextImage) nextImage.loading = 'eager';
+      [1, -1].forEach(step => {
+        const nearbyImage = carouselSlides[(activeCarouselIndex + step + carouselSlides.length) % carouselSlides.length].querySelector('img');
+        if (nearbyImage) nearbyImage.loading = 'eager';
+      });
     }
 
     function stopCarousel() {
       if (carouselTimer) window.clearInterval(carouselTimer);
       carouselTimer = null;
       carouselPlaying = false;
-      carouselToggle.textContent = 'Reanudar';
-      carouselToggle.setAttribute('aria-label', 'Reanudar rotación');
+      carouselToggleLabel.textContent = 'Reanudar';
+      carouselToggle.setAttribute('aria-label', 'Reanudar rotación automática');
     }
 
     function startCarousel() {
-      if (!carouselOpen || prefersReducedMotion) return;
+      if (!galleryDialog.open || prefersReducedMotion) return;
       if (carouselTimer) window.clearInterval(carouselTimer);
       carouselPlaying = true;
-      carouselToggle.textContent = 'Pausar';
-      carouselToggle.setAttribute('aria-label', 'Pausar rotación');
+      carouselToggleLabel.textContent = 'Pausar';
+      carouselToggle.setAttribute('aria-label', 'Pausar rotación automática');
       carouselTimer = window.setInterval(() => showCarouselSlide(activeCarouselIndex + 1), 5200);
     }
 
-    function closeMorePhotos() {
-      stopCarousel();
-      carouselOpen = false;
-      carouselPanel.classList.remove('is-open');
-      carouselPanel.hidden = true;
-      galleryMoreButton.setAttribute('aria-expanded', 'false');
-      galleryMoreButton.textContent = 'Ver más fotos';
-      galleryMoreButton.focus();
-    }
-
     galleryMoreButton.addEventListener('click', () => {
-      if (carouselOpen) {
-        closeMorePhotos();
-        return;
-      }
-      carouselOpen = true;
-      carouselPanel.hidden = false;
-      window.requestAnimationFrame(() => carouselPanel.classList.add('is-open'));
+      if (galleryDialog.open) return;
+      galleryDialog.showModal();
       galleryMoreButton.setAttribute('aria-expanded', 'true');
-      galleryMoreButton.textContent = 'Ocultar fotos';
       showCarouselSlide(activeCarouselIndex);
       startCarousel();
+      galleryCloseButton.focus({ preventScroll: true });
     });
 
     carouselStage.addEventListener('pointerenter', stopCarousel);
     carouselStage.addEventListener('focusin', stopCarousel);
     document.getElementById('carousel-prev').addEventListener('click', () => {
       stopCarousel();
-      showCarouselSlide(activeCarouselIndex - 1, -1, true);
+      showCarouselSlide(activeCarouselIndex - 1, true);
     });
     document.getElementById('carousel-next').addEventListener('click', () => {
       stopCarousel();
-      showCarouselSlide(activeCarouselIndex + 1, 1, true);
+      showCarouselSlide(activeCarouselIndex + 1, true);
     });
     carouselToggle.addEventListener('click', () => carouselPlaying ? stopCarousel() : startCarousel());
+    galleryCloseButton.addEventListener('click', () => galleryDialog.close());
+    galleryDialog.addEventListener('cancel', stopCarousel);
+    galleryDialog.addEventListener('close', () => {
+      stopCarousel();
+      galleryMoreButton.setAttribute('aria-expanded', 'false');
+      galleryMoreButton.focus({ preventScroll: true });
+    });
+    galleryDialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stopCarousel();
+        showCarouselSlide(activeCarouselIndex - 1, true);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stopCarousel();
+        showCarouselSlide(activeCarouselIndex + 1, true);
+      }
+    });
+
+    carouselStage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      swipeStart = { x: event.clientX, y: event.clientY };
+      const slide = event.target instanceof Element ? event.target.closest('.carousel-slide') : null;
+      if (slide?.setPointerCapture) slide.setPointerCapture(event.pointerId);
+    });
+    carouselStage.addEventListener('pointerup', event => {
+      if (!swipeStart) return;
+      const deltaX = event.clientX - swipeStart.x;
+      const deltaY = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+        suppressSlideClick = true;
+        window.setTimeout(() => { suppressSlideClick = false; }, 0);
+        stopCarousel();
+        showCarouselSlide(activeCarouselIndex + (deltaX < 0 ? 1 : -1), true);
+      }
+    });
+    carouselStage.addEventListener('pointercancel', () => { swipeStart = null; });
 
     function openPhoto(button) {
       stopCarousel();
@@ -530,6 +624,17 @@
 
     document.querySelectorAll('[data-photo-button]').forEach(button => {
       button.addEventListener('click', () => openPhoto(button));
+    });
+    carouselSlides.forEach((slide, slideIndex) => {
+      slide.addEventListener('click', () => {
+        if (suppressSlideClick) return;
+        stopCarousel();
+        if (slideIndex !== activeCarouselIndex) {
+          showCarouselSlide(slideIndex, true);
+        } else {
+          openPhoto(slide);
+        }
+      });
     });
     photoDialogClose.addEventListener('click', () => photoDialog.close());
     photoDialog.addEventListener('click', event => {
