@@ -185,11 +185,6 @@
     .rsvp-demo-note { margin: 16px 0 0 !important; max-width: none !important; color: rgba(255,255,255,.64) !important; font-size: 10px !important; }
     .rsvp-status { min-height: 1.5em; margin: 10px 0 0 !important; max-width: none !important; color: var(--white) !important; font-size: 11px !important; }
     .footer { padding: 0 0 22px; background: var(--paper); color: var(--muted); font-size: 10px; text-align: center; }
-    .footer-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; border-block: 1px solid var(--line); }
-    .footer-option { min-width: 0; padding: 15px 10px; }
-    .footer-option + .footer-option { border-left: 1px solid var(--line); }
-    .footer-option-label { display: block; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
-    .footer-option-value { display: block; margin-top: 4px; }
     .footer-credits { padding: 18px 20px 0; }
     .footer-credits p { max-width: 900px; margin: 6px auto; line-height: 1.6; }
     .footer-credits a { text-underline-offset: 2px; }
@@ -267,10 +262,6 @@
       .rsvp-choice span { padding-inline: 7px; font-size: 11px; }
       .rsvp-reply-controls { grid-template-columns: 1fr; gap: 18px; }
       .rsvp-submit { width: 100%; }
-      .footer-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-option + .footer-option { border-left: 0; }
-      .footer-option:nth-child(even) { border-left: 1px solid var(--line); }
-      .footer-option:nth-child(n+3) { border-top: 1px solid var(--line); }
       .footer-credits { padding-inline: 18px; }
     }
     @media (max-width: 360px) {
@@ -432,12 +423,6 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-options" aria-label="Espacios opcionales para completar">
-      <div class="footer-option"><span class="footer-option-label">Código de vestimenta</span><span class="footer-option-value">Agregar si aplica</span></div>
-      <div class="footer-option"><span class="footer-option-label">Mesa de regalos</span><span class="footer-option-value">Agregar si aplica</span></div>
-      <div class="footer-option"><span class="footer-option-label">Transporte</span><span class="footer-option-value">Agregar si aplica</span></div>
-      <div class="footer-option"><span class="footer-option-label">Notas</span><span class="footer-option-value">Agregar si aplica</span></div>
-    </div>
     <div class="footer-credits">
       <p>Foto del Templo Expiatorio del Santísimo Sacramento: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA · ficha de la imagen</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Adaptación a WebP; compartir bajo la misma licencia.</p>
       <p>Salón Cuatro Estaciones: <a href="https://www.grupocaminoreal.com/en/quinta-real-guadalajara/meetings-events/salon-cuatro-estaciones" target="_blank" rel="noopener noreferrer">sitio oficial</a>.</p>
