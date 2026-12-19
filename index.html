@@ -105,41 +105,42 @@
     .gallery-more-wrap { display: flex; justify-content: center; margin-top: 24px; }
     .gallery-more { min-height: 46px; padding: 12px 24px; border: 1px solid #827b71; background: transparent; color: var(--ink); font: 600 9px/1.2 var(--sans); letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: transform .25s ease, background .25s ease, color .25s ease; }
     .gallery-more:hover { transform: translateY(-2px); background: var(--ink); color: var(--white); }
-    .gallery-more:focus-visible, .gallery-control:focus-visible, .gallery-arrow:focus-visible, .photo-dialog-close:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-    .gallery-dialog { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: #171614; color: var(--paper); }
-    .gallery-dialog::backdrop { background: #11100f; }
+    .gallery-more:focus-visible, .gallery-control:focus-visible, .gallery-arrow:focus-visible, .carousel-slide:focus-visible, .photo-dialog-close:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .gallery-dialog { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: #fff; color: #171a20; }
+    .gallery-dialog::backdrop { background: #fff; }
     .gallery-dialog[open] { display: block; animation: gallery-page-enter .48s cubic-bezier(.2,.72,.18,1) both; }
     @keyframes gallery-page-enter { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
-    .gallery-dialog-content { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(10px, 2vh, 22px); width: 100%; height: 100%; padding: max(28px, env(safe-area-inset-top)) clamp(22px, 4.2vw, 64px) max(24px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 48%, #2a2825 0%, #1a1917 52%, #11100f 100%); }
+    .gallery-dialog-content { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(10px, 2vh, 22px); width: 100%; height: 100%; padding: max(28px, env(safe-area-inset-top)) clamp(22px, 4.2vw, 64px) max(24px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse 60% 50% at 50% 51%, #f8fafd 0%, #fff 78%); }
     .gallery-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; width: min(100%, 1280px); margin-inline: auto; }
-    .gallery-dialog-kicker { margin: 0 0 8px; color: rgba(251,249,245,.55); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-    .gallery-dialog-title { margin: 0; color: var(--paper); font: 400 clamp(30px, 4vw, 46px)/1.02 var(--serif); letter-spacing: -.04em; }
-    .gallery-control { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 15px; border: 1px solid rgba(251,249,245,.34); background: rgba(255,255,255,.025); color: var(--paper); font: 600 9px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .22s ease, border-color .22s ease, transform .22s ease; }
-    .gallery-control:hover { transform: translateY(-1px); border-color: rgba(251,249,245,.68); background: rgba(255,255,255,.08); }
+    .gallery-dialog-kicker { margin: 0 0 8px; color: #747b86; font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .gallery-dialog-title { margin: 0; color: #171a20; font: 400 clamp(30px, 4vw, 46px)/1.02 var(--serif); letter-spacing: -.04em; }
+    .gallery-control { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 16px; border: 1px solid rgba(255,255,255,.82); border-radius: 999px; background: rgba(255,255,255,.62); box-shadow: 0 8px 28px rgba(36,47,63,.09), inset 0 1px 0 rgba(255,255,255,.9); color: #252a32; backdrop-filter: blur(18px) saturate(155%); -webkit-backdrop-filter: blur(18px) saturate(155%); font: 600 9px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .22s ease, box-shadow .22s ease, transform .22s ease; }
+    .gallery-control:hover { transform: translateY(-1px); background: rgba(255,255,255,.82); box-shadow: 0 12px 34px rgba(36,47,63,.13), inset 0 1px 0 #fff; }
     .gallery-close-mark { font: 400 21px/1 var(--sans); }
     .gallery-scene { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: clamp(8px, 2vw, 24px); width: min(100%, 1320px); min-height: 0; margin-inline: auto; }
-    .gallery-arrow { position: relative; z-index: 30; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(251,249,245,.35); border-radius: 50%; background: rgba(255,255,255,.025); color: var(--paper); cursor: pointer; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
-    .gallery-arrow:hover { transform: scale(1.06); border-color: rgba(251,249,245,.72); background: rgba(255,255,255,.09); }
+    .gallery-arrow { position: relative; z-index: 30; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255,255,255,.88); border-radius: 50%; background: rgba(255,255,255,.58); box-shadow: 0 8px 24px rgba(36,47,63,.08), inset 0 1px 0 rgba(255,255,255,.94); color: #303640; backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); cursor: pointer; transition: transform .22s ease, background .22s ease, box-shadow .22s ease; }
+    .gallery-arrow:hover { transform: scale(1.06); background: rgba(255,255,255,.86); box-shadow: 0 12px 28px rgba(36,47,63,.13); }
     .gallery-arrow span { font: 300 22px/1 var(--sans); }
-    .carousel-stage { position: relative; width: 100%; height: clamp(300px, 61svh, 680px); min-height: 280px; overflow: visible; perspective: 1500px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
-    .carousel-slide { position: absolute; top: 50%; left: 50%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: min(46vw, 600px); height: min(57svh, 630px); min-height: 260px; padding: 12px; border: 1px solid rgba(255,255,255,.17); border-radius: 5px; background: rgba(255,255,255,.035); box-shadow: 0 26px 75px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.22); backface-visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .78s cubic-bezier(.2,.72,.18,1), opacity .65s ease, filter .65s ease, visibility .65s; cursor: zoom-in; }
-    .carousel-slide img { width: 100%; height: 100%; min-width: 0; min-height: 0; border: 1px solid rgba(255,255,255,.08); border-radius: 2px; background: #201f1d; object-fit: contain; }
-    .carousel-slide[data-gallery-slide="0"] { width: min(46vw, 600px, 72svh); height: auto; min-height: 0; aspect-ratio: 1600 / 1142; }
-    .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(80px, 320px) auto; align-items: center; justify-content: space-between; gap: 18px; width: min(100%, 1280px); margin-inline: auto; }
-    .carousel-count { display: flex; align-items: baseline; gap: 7px; min-width: 72px; color: rgba(251,249,245,.55); font: 13px/1 var(--serif); font-variant-numeric: tabular-nums; }
-    .carousel-count strong { color: var(--paper); font: 400 30px/1 var(--serif); }
-    .gallery-progress { width: min(100%, 320px); height: 1px; justify-self: center; overflow: hidden; background: rgba(251,249,245,.2); }
-    .gallery-progress span { display: block; width: 12.5%; height: 100%; background: var(--paper); transition: width .4s ease; }
-    .gallery-rotation-control { min-width: 116px; }
-    .gallery-rotation-control[hidden] { display: none; }
-    .gallery-rotation-control span:first-child { font: 500 13px/1 var(--sans); letter-spacing: 0; }
-    .carousel-note { grid-column: 1 / -1; margin: 0; color: rgba(251,249,245,.52); font-size: 9px; line-height: 1.5; text-align: center; }
+    .carousel-stage { position: relative; width: 100%; height: clamp(300px, 65svh, 700px); min-height: 260px; overflow: visible; perspective: 1500px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; }
+    .carousel-stage::before { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(72vw, 760px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(225,233,247,.66) 0%, rgba(240,244,250,.38) 43%, rgba(248,250,252,0) 72%); filter: blur(30px); transform: translate(-50%,-50%); pointer-events: none; content: ""; }
+    .carousel-slide { position: absolute; z-index: 1; top: 50%; left: 50%; display: block; box-sizing: content-box; width: min(46vw, 410px, 40svh); height: auto; min-height: 0; aspect-ratio: 1142 / 1600; padding: 8px 8px 12px; overflow: visible; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 24px 52px rgba(32,44,62,.17), 0 3px 12px rgba(32,44,62,.08); backface-visibility: hidden; transform: translate3d(calc(-50% + var(--shift, 0px)), -50%, var(--depth, 0px)) rotateY(var(--rotation, 0deg)) scale(var(--scale, 1)); transform-style: preserve-3d; transition: transform .78s cubic-bezier(.2,.72,.18,1), opacity .65s ease, filter .65s ease, visibility .65s; cursor: zoom-in; }
+    .carousel-slide img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border: 0; border-radius: 1px; background: transparent; object-fit: contain; }
+    .carousel-slide[data-gallery-slide="0"] { width: min(46vw, 650px, 72svh); aspect-ratio: 1600 / 1142; }
+    .gallery-dialog-footer { display: grid; grid-template-columns: auto minmax(80px, 320px); align-items: center; justify-content: space-between; gap: 12px 24px; width: min(100%, 1280px); margin-inline: auto; }
+    .carousel-count { display: flex; align-items: baseline; gap: 7px; min-width: 72px; color: #747b86; font: 13px/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .carousel-count strong { color: #171a20; font: 400 30px/1 var(--serif); }
+    .gallery-progress { width: min(100%, 320px); height: 2px; justify-self: end; overflow: hidden; border-radius: 99px; background: rgba(47,57,70,.13); }
+    .gallery-progress span { display: block; width: 12.5%; height: 100%; border-radius: inherit; background: #515967; transition: width .4s ease; }
+    .carousel-note { grid-column: 1 / -1; margin: 0; color: #717985; font-size: 9px; line-height: 1.5; text-align: center; }
     .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .photo-dialog { width: min(96vw, 1300px); max-width: none; max-height: 96svh; margin: auto; padding: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); background: #161513; color: var(--white); }
     .photo-dialog::backdrop { background: rgba(12,12,11,.9); }
     .photo-dialog-frame { position: relative; display: grid; place-items: center; }
     .photo-dialog-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(94svh - 28px); object-fit: contain; animation: photo-focus .55s cubic-bezier(.2,.72,.18,1) both; }
     .photo-dialog-close { position: absolute; z-index: 2; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(22,21,19,.78); color: var(--white); font: 400 26px/1 var(--sans); cursor: pointer; }
+    .gallery-dialog[open] + .photo-dialog { padding: 10px; border: 0; border-radius: 8px; background: #f7f8fa; color: #171a20; box-shadow: 0 24px 90px rgba(21,29,40,.2); }
+    .gallery-dialog[open] + .photo-dialog::backdrop { background: rgba(236,240,246,.66); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .gallery-dialog[open] + .photo-dialog .photo-dialog-close { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.72); color: #20242b; box-shadow: 0 6px 20px rgba(21,29,40,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
     @keyframes photo-focus { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 
     .people { padding-block: 77px 82px; }
@@ -219,15 +220,14 @@
       .gallery-scene { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 4px; }
       .gallery-arrow { width: 40px; height: 40px; }
       .gallery-arrow span { font-size: 18px; }
-      .carousel-stage { height: min(61svh, 560px); min-height: 260px; }
-      .carousel-slide { width: min(62vw, 560px); height: min(57svh, 520px); min-height: 240px; padding: 8px; }
+      .carousel-stage { height: min(65svh, 580px); min-height: 240px; }
+      .carousel-slide { width: min(62vw, 360px, 40svh); height: auto; min-height: 0; aspect-ratio: 1142 / 1600; padding: 6px 6px 9px; }
       .carousel-slide[data-gallery-slide="0"] { width: min(72vw, 560px, 72svh); }
-      .gallery-dialog-footer { grid-template-columns: auto minmax(30px, 1fr) auto; gap: 7px; }
+      .gallery-dialog-footer { grid-template-columns: auto minmax(30px, 1fr); gap: 7px 18px; }
       .carousel-count { min-width: 57px; gap: 5px; font-size: 10px; }
       .carousel-count strong { font-size: 26px; }
       .gallery-progress { width: 100%; }
-      .gallery-control { min-height: 42px; padding-inline: 10px; font-size: 8px; }
-      .gallery-rotation-control { min-width: 92px; }
+      .gallery-control { min-height: 42px; padding-inline: 13px; font-size: 8px; }
       .carousel-note { margin-top: 2px; font-size: 8px; }
       .photo-dialog { width: 100vw; max-height: 100svh; padding: 10px; border: 0; }
       .photo-dialog-image { max-width: 100%; max-height: calc(100svh - 20px); }
@@ -417,7 +417,6 @@
       <div class="gallery-dialog-footer">
         <p class="carousel-count" id="carousel-count" aria-live="off"><strong>01</strong><span>/ 08</span></p>
         <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress-fill"></span></div>
-        <button class="gallery-control gallery-rotation-control" id="carousel-toggle" type="button" aria-label="Pausar rotación automática"><span aria-hidden="true">Ⅱ</span><span id="carousel-toggle-label">Pausar</span></button>
         <p class="carousel-note" id="gallery-dialog-description">Desliza o usa ← → para navegar. Toca la foto central para ampliarla. Esc o «Cerrar» vuelve a la invitación.</p>
         <p class="visually-hidden" id="carousel-announcement" aria-live="polite" aria-atomic="true"></p>
       </div>
@@ -459,7 +458,8 @@
     window.setInterval(updateCountdown, 1000);
 
     const revealItems = document.querySelectorAll('.reveal');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersReducedMotion = reducedMotionQuery.matches;
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       revealItems.forEach(item => item.classList.add('is-visible'));
     } else {
@@ -483,19 +483,14 @@
     const carouselCurrent = carouselCount.querySelector('strong');
     const carouselAnnouncement = document.getElementById('carousel-announcement');
     const galleryProgressFill = document.getElementById('gallery-progress-fill');
-    const carouselToggle = document.getElementById('carousel-toggle');
-    const carouselToggleLabel = document.getElementById('carousel-toggle-label');
     const photoDialog = document.getElementById('photo-dialog');
     const photoDialogImage = document.getElementById('photo-dialog-image');
     const photoDialogClose = document.getElementById('photo-dialog-close');
     let activeCarouselIndex = 0;
     let carouselTimer = null;
-    let carouselPlaying = false;
     let lastPhotoButton = null;
     let swipeStart = null;
     let suppressSlideClick = false;
-
-    if (prefersReducedMotion) carouselToggle.hidden = true;
 
     function showCarouselSlide(index, announce = false) {
       activeCarouselIndex = (index + carouselSlides.length) % carouselSlides.length;
@@ -509,15 +504,16 @@
         const active = distance === 0;
         const visible = distance <= 2;
         const shift = offset === 0 ? 0 : Math.sign(offset) * cardWidth * (distance === 1 ? .72 : 1.18);
-        const depth = active ? 110 : -100 - distance * 70;
-        const rotation = offset * -19;
+        const depth = active ? 120 : -95 - distance * 72;
+        const rotation = offset * -17;
         const scale = active ? 1 : distance === 1 ? .87 : .75;
-        const opacity = active ? 1 : distance === 1 ? .78 : distance === 2 ? .28 : 0;
+        const opacity = active ? 1 : distance === 1 ? .68 : distance === 2 ? .2 : 0;
         slide.style.setProperty('--shift', `${shift}px`);
         slide.style.setProperty('--depth', `${depth}px`);
         slide.style.setProperty('--rotation', `${rotation}deg`);
         slide.style.setProperty('--scale', String(scale));
         slide.style.opacity = String(opacity);
+        slide.style.filter = active ? 'none' : distance === 1 ? 'blur(.35px)' : 'blur(1.35px)';
         slide.style.visibility = visible ? 'visible' : 'hidden';
         slide.style.zIndex = String(10 - distance);
         slide.style.pointerEvents = distance <= 1 ? 'auto' : 'none';
@@ -536,20 +532,24 @@
     }
 
     function stopCarousel() {
-      if (carouselTimer) window.clearInterval(carouselTimer);
+      if (carouselTimer) window.clearTimeout(carouselTimer);
       carouselTimer = null;
-      carouselPlaying = false;
-      carouselToggleLabel.textContent = 'Reanudar';
-      carouselToggle.setAttribute('aria-label', 'Reanudar rotación automática');
     }
 
     function startCarousel() {
-      if (!galleryDialog.open || prefersReducedMotion) return;
-      if (carouselTimer) window.clearInterval(carouselTimer);
-      carouselPlaying = true;
-      carouselToggleLabel.textContent = 'Pausar';
-      carouselToggle.setAttribute('aria-label', 'Pausar rotación automática');
-      carouselTimer = window.setInterval(() => showCarouselSlide(activeCarouselIndex + 1), 5200);
+      stopCarousel();
+      if (!galleryDialog.open || photoDialog.open || reducedMotionQuery.matches || document.hidden) return;
+      carouselTimer = window.setTimeout(() => {
+        if (!carouselStage.querySelector(':focus-visible')) showCarouselSlide(activeCarouselIndex + 1);
+        startCarousel();
+      }, 6500);
+    }
+
+    function navigateCarousel(index) {
+      const slideHadFocus = carouselStage.contains(document.activeElement);
+      showCarouselSlide(index, true);
+      if (slideHadFocus) carouselSlides[activeCarouselIndex].focus({ preventScroll: true });
+      startCarousel();
     }
 
     galleryMoreButton.addEventListener('click', () => {
@@ -561,17 +561,12 @@
       galleryCloseButton.focus({ preventScroll: true });
     });
 
-    carouselStage.addEventListener('pointerenter', stopCarousel);
-    carouselStage.addEventListener('focusin', stopCarousel);
     document.getElementById('carousel-prev').addEventListener('click', () => {
-      stopCarousel();
-      showCarouselSlide(activeCarouselIndex - 1, true);
+      navigateCarousel(activeCarouselIndex - 1);
     });
     document.getElementById('carousel-next').addEventListener('click', () => {
-      stopCarousel();
-      showCarouselSlide(activeCarouselIndex + 1, true);
+      navigateCarousel(activeCarouselIndex + 1);
     });
-    carouselToggle.addEventListener('click', () => carouselPlaying ? stopCarousel() : startCarousel());
     galleryCloseButton.addEventListener('click', () => galleryDialog.close());
     galleryDialog.addEventListener('cancel', stopCarousel);
     galleryDialog.addEventListener('close', () => {
@@ -582,12 +577,10 @@
     galleryDialog.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        stopCarousel();
-        showCarouselSlide(activeCarouselIndex - 1, true);
+        navigateCarousel(activeCarouselIndex - 1);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        stopCarousel();
-        showCarouselSlide(activeCarouselIndex + 1, true);
+        navigateCarousel(activeCarouselIndex + 1);
       }
     });
 
@@ -605,8 +598,7 @@
       if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
         suppressSlideClick = true;
         window.setTimeout(() => { suppressSlideClick = false; }, 0);
-        stopCarousel();
-        showCarouselSlide(activeCarouselIndex + (deltaX < 0 ? 1 : -1), true);
+        navigateCarousel(activeCarouselIndex + (deltaX < 0 ? 1 : -1));
       }
     });
     carouselStage.addEventListener('pointercancel', () => { swipeStart = null; });
@@ -630,7 +622,7 @@
         if (suppressSlideClick) return;
         stopCarousel();
         if (slideIndex !== activeCarouselIndex) {
-          showCarouselSlide(slideIndex, true);
+          navigateCarousel(slideIndex);
         } else {
           openPhoto(slide);
         }
@@ -642,6 +634,12 @@
     });
     photoDialog.addEventListener('close', () => {
       if (lastPhotoButton && document.contains(lastPhotoButton)) lastPhotoButton.focus({ preventScroll: true });
+      startCarousel();
+    });
+    document.addEventListener('visibilitychange', () => document.hidden ? stopCarousel() : startCarousel());
+    reducedMotionQuery.addEventListener('change', event => {
+      if (event.matches) stopCarousel();
+      else startCarousel();
     });
   </script>
 </body>
