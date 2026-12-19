@@ -2,201 +2,237 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1ea">
-  <meta name="description" content="Invitación de muestra para la boda de Valeria Ríos y Mateo Herrera en Guadalajara.">
-  <meta property="og:title" content="Valeria & Mateo — Nuestra boda">
-  <meta property="og:description" content="Una invitación de ejemplo, con datos ficticios y editables.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171614">
+  <meta name="description" content="Plantilla editable de invitación de boda en Guadalajara.">
+  <meta property="og:title" content="Nuestra boda · Invitación de ejemplo">
+  <meta property="og:description" content="Una invitación de ejemplo con fecha, lugares y cuenta regresiva.">
   <meta property="og:image" content="assets/pareja-portada.webp">
-  <title>Valeria &amp; Mateo · Invitación de ejemplo</title>
+  <title>Nuestra boda · Invitación de ejemplo</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f1ea;
-      --paper-deep: #ebe4d9;
-      --ink: #423831;
-      --muted: #766e64;
-      --clay: #9d6858;
-      --clay-dark: #805345;
-      --sage: #747a67;
-      --line: #d9d0c3;
-      --white: #fffdf9;
+      --cream: #f5f1e9;
+      --paper: #fbf9f5;
+      --ink: #191816;
+      --muted: #69645d;
+      --line: #d9d2c7;
+      --white: #fffefa;
       --serif: Georgia, "Times New Roman", serif;
       --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
       --content: 1120px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+    html { scroll-behavior: smooth; background: var(--cream); }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 var(--sans); }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
     img { display: block; max-width: 100%; }
     .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
-    .sample-bar { background: var(--ink); color: #f7f1e8; text-align: center; padding: 8px 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-    .topline { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; border-bottom: 1px solid var(--line); }
-    .monogram { color: var(--clay-dark); font: 24px/1 var(--serif); letter-spacing: -.06em; text-decoration: none; }
-    .topline nav { display: flex; gap: 25px; }
-    .topline nav a { font-size: 11px; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; color: var(--muted); }
-    .topline nav a:hover { color: var(--clay-dark); }
-    .hero { display: grid; grid-template-columns: 1fr .9fr; align-items: flex-start; gap: clamp(44px, 8vw, 110px); padding-block: clamp(48px, 8vw, 98px) 80px; }
-    .hero > div:first-child { padding-top: clamp(22px, 5vw, 56px); }
-    .eyebrow { color: var(--clay-dark); font-size: 10px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
-    .hero h1 { margin: 22px 0 16px; font: 400 clamp(56px, 8.2vw, 100px)/.94 var(--serif); letter-spacing: -.075em; }
+
+    /* Portada: una foto completa delante de un fondo atmosférico de la misma imagen. */
+    .hero { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 660px; overflow: hidden; background: #22201e; color: var(--white); }
+    .hero-backdrop, .hero-main, .hero-shade { position: absolute; inset: 0; }
+    .hero-backdrop { z-index: -3; overflow: hidden; background: #24211e; }
+    .hero-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: blur(18px) brightness(.48); transform: scale(1.08); opacity: .88; }
+    .hero-main { z-index: -2; width: 100%; height: 100%; object-fit: contain; object-position: right center; }
+    .hero-shade { z-index: -1; background: linear-gradient(90deg, rgba(12,12,11,.76) 0%, rgba(12,12,11,.54) 33%, rgba(12,12,11,.12) 72%, rgba(12,12,11,.08) 100%), linear-gradient(0deg, rgba(12,12,11,.72) 0%, rgba(12,12,11,.2) 36%, transparent 74%); }
+    .hero-header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; width: min(var(--content), calc(100% - 64px)); margin-inline: auto; padding-top: max(27px, env(safe-area-inset-top)); }
+    .brand { color: var(--white); font: 20px/1 var(--serif); letter-spacing: .015em; text-decoration: none; white-space: nowrap; }
+    .hero-nav { display: flex; align-items: center; gap: clamp(15px, 3vw, 34px); }
+    .hero-nav a { color: rgba(255,255,255,.9); font-size: 10px; letter-spacing: .15em; text-decoration: none; text-transform: uppercase; transition: opacity .2s ease; }
+    .hero-nav a:hover { opacity: .65; }
+    .hero-content { position: absolute; z-index: 1; left: max(32px, calc((100% - var(--content)) / 2)); bottom: max(38px, calc(36px + env(safe-area-inset-bottom))); width: min(490px, calc(100% - 64px)); }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.78); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .hero-kicker::before { width: 24px; height: 1px; background: rgba(255,255,255,.7); content: ""; }
+    .hero h1 { max-width: 570px; margin: 13px 0 9px; font: 400 clamp(62px, 8.5vw, 106px)/.86 var(--serif); letter-spacing: -.065em; }
     .hero h1 span { display: block; }
-    .hero h1 .amp { display: inline; color: var(--clay); font-style: italic; font-size: .72em; }
-    .hero-copy { max-width: 470px; color: var(--muted); font-size: 16px; }
-    .hero-date { display: flex; align-items: center; gap: 17px; margin-top: 28px; }
-    .date-number { color: var(--clay-dark); font: 42px/1 var(--serif); }
-    .date-text { border-left: 1px solid var(--line); padding-left: 17px; font-size: 11px; letter-spacing: .13em; line-height: 1.8; text-transform: uppercase; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 30px; padding: 13px 18px; background: var(--ink); color: var(--white); font-size: 11px; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; transition: background .2s ease; }
-    .button:hover { background: var(--clay-dark); }
-    .hero-photo { position: relative; max-width: 500px; justify-self: end; width: 100%; }
-    .hero-photo img { width: 100%; aspect-ratio: 4 / 4.8; object-fit: cover; object-position: center 44%; }
-    .photo-note { position: absolute; right: -18px; bottom: 24px; background: var(--white); padding: 12px 16px; color: var(--muted); font: italic 14px var(--serif); box-shadow: 0 8px 30px #40383118; }
-    .intro { padding: 52px 24px 58px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .intro h2, .section-heading h2, .people h2, .rsvp h2 { margin: 10px 0 12px; font: 400 clamp(34px, 5vw, 52px)/1.1 var(--serif); letter-spacing: -.04em; }
-    .intro p { max-width: 560px; margin: 0 auto; color: var(--muted); }
-    .details { padding-block: 88px 92px; }
+    .hero-date { margin: 17px 0 0; color: rgba(255,255,255,.9); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+    .countdown { margin-top: 22px; }
+    .countdown-caption { margin: 0 0 8px; color: rgba(255,255,255,.68); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(48px, 66px)); gap: 9px; }
+    .count-unit { border-top: 1px solid rgba(255,255,255,.52); padding-top: 7px; }
+    .count-unit strong { display: block; font: 29px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+    .count-unit span { display: block; margin-top: 3px; color: rgba(255,255,255,.7); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: rgba(255,255,255,.83); font-size: 9px; letter-spacing: .16em; text-decoration: none; text-transform: uppercase; }
+    .hero-link span { font-size: 16px; transition: transform .2s ease; }
+    .hero-link:hover span { transform: translateY(3px); }
+
+    .intro { padding: 76px 24px 80px; background: var(--paper); text-align: center; }
+    .eyebrow { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; }
+    .intro h2, .section-heading h2, .people h2, .rsvp h2 { margin: 12px 0; font: 400 clamp(36px, 5vw, 54px)/1.08 var(--serif); letter-spacing: -.045em; }
+    .intro p { max-width: 550px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+
+    .details { padding-block: 82px 92px; }
     .section-heading { margin-bottom: 34px; text-align: center; }
     .section-heading p { margin: 0; color: var(--muted); }
-    .schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 40px; }
-    .schedule-item { display: flex; align-items: center; gap: 18px; padding: 22px clamp(18px, 4vw, 42px); background: var(--white); }
-    .schedule-time { color: var(--clay-dark); font: 29px/1 var(--serif); white-space: nowrap; }
-    .schedule-label { color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .schedule { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-bottom: 38px; border: 1px solid var(--line); background: var(--line); }
+    .schedule-item { display: flex; align-items: center; gap: 18px; min-width: 0; padding: 22px clamp(18px, 4vw, 42px); background: var(--paper); }
+    .schedule-time { color: var(--ink); font: 29px/1 var(--serif); white-space: nowrap; }
+    .schedule-time small { font: 10px var(--sans); }
+    .schedule-label { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
     .schedule-title { font: 18px/1.3 var(--serif); }
-    .places { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .place { overflow: hidden; background: var(--white); border: 1px solid var(--line); }
-    .place-photo { width: 100%; aspect-ratio: 1.8 / 1; object-fit: cover; }
-    .salon-art { position: relative; display: grid; place-content: center; min-height: 250px; overflow: hidden; background: #e9e1d6; text-align: center; }
-    .salon-art::before, .salon-art::after { position: absolute; content: ""; width: 205px; height: 205px; border: 1px solid #b8a18b; border-radius: 50%; }
-    .salon-art::before { left: -68px; top: -95px; }
-    .salon-art::after { right: -58px; bottom: -112px; width: 250px; height: 250px; }
-    .season-dots { display: flex; gap: 7px; justify-content: center; margin-bottom: 13px; }
-    .season-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; }
-    .season-dots i:nth-child(1) { background: #a87562; }
-    .season-dots i:nth-child(2) { background: #828670; }
-    .season-dots i:nth-child(3) { background: #d0ac75; }
-    .season-dots i:nth-child(4) { background: #8e7774; }
-    .salon-art strong { font: 26px/1.1 var(--serif); font-weight: 400; }
-    .salon-art span { margin-top: 9px; color: var(--muted); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
-    .place-copy { padding: 25px 27px 28px; }
-    .place-kind { color: var(--clay-dark); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .place h3 { margin: 9px 0 11px; font: 25px/1.2 var(--serif); font-weight: 400; }
+    .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .place { overflow: hidden; min-width: 0; background: var(--paper); border: 1px solid var(--line); }
+    .place-visual { position: relative; display: grid; min-height: 320px; place-items: center; overflow: hidden; background: #201f1d; }
+    .place-visual img { width: auto; height: 320px; max-width: 100%; object-fit: contain; }
+    .place-copy { padding: 24px 25px 27px; }
+    .place-kind { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    .place h3 { margin: 9px 0 11px; font: 400 25px/1.2 var(--serif); letter-spacing: -.025em; }
     .place address { color: var(--muted); font-size: 13px; font-style: normal; }
     .place-meta { margin-top: 12px; color: var(--muted); font-size: 11px; }
-    .text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; color: var(--clay-dark); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
     .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .credit { padding: 11px 20px; background: #f0ebe4; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .credit { padding: 11px 18px; background: #efebe5; color: #5f5a54; font-size: 10px; line-height: 1.55; }
     .credit a { text-underline-offset: 2px; }
-    .gallery { padding: 70px 0 78px; background: var(--paper-deep); }
-    .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
-    .gallery-head h2 { margin: 8px 0 0; font: 400 clamp(31px, 4vw, 44px)/1 var(--serif); letter-spacing: -.04em; }
-    .gallery-head p { max-width: 270px; margin: 0; color: var(--muted); font-size: 12px; }
-    .gallery-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; align-items: stretch; }
-    .gallery-grid img { width: 100%; height: 100%; min-height: 245px; max-height: 420px; object-fit: cover; }
-    .gallery-grid img:last-child { object-position: center 35%; }
-    .people { padding-block: 80px 82px; }
+
+    .salon-visual { position: relative; display: grid; min-height: 320px; place-items: center; overflow: hidden; background: #e8e3da; text-align: center; }
+    .salon-visual::before, .salon-visual::after { position: absolute; width: 220px; height: 220px; border: 1px solid #bcb5aa; border-radius: 50%; content: ""; }
+    .salon-visual::before { top: -112px; left: -46px; }
+    .salon-visual::after { right: -75px; bottom: -150px; width: 290px; height: 290px; }
+    .salon-mark { position: relative; z-index: 1; }
+    .season-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 15px; }
+    .season-dots i { width: 8px; height: 8px; border: 1px solid #6b665e; border-radius: 50%; }
+    .salon-mark strong { display: block; font: 400 27px/1.1 var(--serif); }
+    .salon-mark span { display: block; margin-top: 10px; color: var(--muted); font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
+
+    .gallery { padding-block: 72px 80px; background: #eae5dc; }
+    .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .gallery-head h2 { margin: 8px 0 0; font: 400 clamp(34px, 4.4vw, 48px)/1.04 var(--serif); letter-spacing: -.04em; }
+    .gallery-head p { max-width: 280px; margin: 0; color: var(--muted); font-size: 12px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
+    .gallery-card { margin: 0; min-width: 0; background: var(--paper); }
+    .gallery-card img { width: 100%; height: auto; object-fit: contain; background: #ddd7ce; }
+    .gallery-card figcaption { padding: 10px 13px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .people { padding-block: 77px 82px; }
     .people h2 { text-align: center; }
-    .people-intro { margin: 0 auto 31px; color: var(--muted); text-align: center; }
-    .families { display: grid; grid-template-columns: 1fr 1fr; max-width: 760px; margin: 0 auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .family { padding: 23px 20px; text-align: center; }
+    .people-intro { margin: 0 auto 30px; color: var(--muted); text-align: center; }
+    .families { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; border-block: 1px solid var(--line); }
+    .family { min-width: 0; padding: 22px 18px; text-align: center; }
     .family + .family { border-left: 1px solid var(--line); }
-    .family-label { color: var(--clay-dark); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-    .family p { margin: 9px 0 0; font: 19px/1.5 var(--serif); }
-    .godparents { margin-top: 26px; text-align: center; }
-    .godparents p { margin: 7px 0 0; font: 20px var(--serif); }
-    .rsvp { padding: 52px 24px; background: var(--sage); color: var(--white); text-align: center; }
-    .rsvp .eyebrow { color: #e2d4c4; }
-    .rsvp h2 { margin-bottom: 9px; }
-    .rsvp p { max-width: 540px; margin: 0 auto; color: #f0ece4; font-size: 14px; }
-    .rsvp .editable { margin-top: 17px; font-size: 11px; letter-spacing: .04em; }
-    .footer { padding-block: 25px 33px; color: var(--muted); font-size: 10px; text-align: center; }
+    .family-label { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .family p { margin: 8px 0 0; font: 18px/1.4 var(--serif); }
+    .godparents { margin-top: 24px; text-align: center; }
+    .godparents p { margin: 7px 0 0; font: 18px var(--serif); }
+
+    .rsvp { padding: 55px 24px 59px; background: var(--ink); color: var(--white); text-align: center; }
+    .rsvp .eyebrow { color: #c9c3b9; }
+    .rsvp h2 { margin: 10px 0; }
+    .rsvp p { max-width: 540px; margin: 0 auto; color: rgba(255,255,255,.8); font-size: 14px; }
+    .rsvp .editable { margin-top: 13px; color: rgba(255,255,255,.62); font-size: 11px; }
+    .footer { padding: 22px 18px 30px; background: var(--paper); color: var(--muted); font-size: 10px; text-align: center; }
     .footer p { margin: 5px 0; }
     .footer strong { color: var(--ink); font-weight: 600; }
-    @media (max-width: 760px) {
+
+    html.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
+    .reveal { transition: opacity .7s ease, transform .7s ease; }
+    .hero-main { animation: settle-in .9s ease-out both; }
+    .hero-content { animation: rise-in .8s .08s ease-out both; }
+    @keyframes settle-in { from { opacity: .72; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+    @keyframes rise-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+    @media (max-width: 900px) {
+      .hero-main { object-position: center top; }
+      .hero-shade { background: linear-gradient(0deg, rgba(12,12,11,.83) 0%, rgba(12,12,11,.54) 31%, rgba(12,12,11,.08) 76%, rgba(12,12,11,.28) 100%); }
+      .hero-content { left: 28px; width: min(490px, calc(100% - 56px)); }
+    }
+    @media (max-width: 640px) {
       .wrap { width: min(100% - 34px, 560px); }
-      .topline { padding-block: 17px; }
-      .topline nav { gap: 14px; }
-      .topline nav a { font-size: 9px; }
-      .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 48px 57px; }
-      .hero > div:first-child { padding-top: 0; }
-      .hero h1 { font-size: clamp(60px, 15vw, 86px); }
-      .hero-copy { font-size: 15px; }
-      .hero-photo { width: min(100%, 430px); justify-self: center; }
-      .photo-note { right: -8px; }
-      .intro { padding: 42px 0 47px; }
-      .details { padding-block: 65px 68px; }
-      .schedule { grid-template-columns: 1fr; }
-      .schedule-item { padding-block: 18px; }
-      .places { grid-template-columns: 1fr; gap: 16px; }
-      .salon-art { min-height: 220px; }
-      .place-copy { padding: 22px; }
-      .gallery { padding-block: 57px 62px; }
-      .gallery-head { display: block; }
-      .gallery-head p { margin-top: 12px; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .gallery-grid img { min-height: 210px; max-height: 280px; }
-      .people { padding-block: 62px 66px; }
+      .hero { min-height: 640px; }
+      .hero-header { width: calc(100% - 36px); gap: 12px; padding-top: max(20px, env(safe-area-inset-top)); }
+      .brand { font-size: 18px; }
+      .hero-nav { gap: 13px; }
+      .hero-nav a { font-size: 8px; letter-spacing: .1em; }
+      .hero-nav .nav-confirm { display: none; }
+      .hero-main { object-position: center top; }
+      .hero-content { left: 20px; bottom: max(24px, calc(23px + env(safe-area-inset-bottom))); width: calc(100% - 40px); }
+      .hero h1 { margin-top: 10px; font-size: clamp(57px, 15vw, 76px); }
+      .hero-date { margin-top: 13px; font-size: 10px; }
+      .countdown { margin-top: 16px; }
+      .countdown-grid { grid-template-columns: repeat(4, minmax(0, 58px)); gap: 8px; }
+      .count-unit strong { font-size: 25px; }
+      .hero-link { margin-top: 15px; }
+      .intro { padding: 55px 20px 59px; }
+      .intro p { font-size: 14px; }
+      .details { padding-block: 60px 66px; }
+      .schedule { grid-template-columns: 1fr; margin-bottom: 24px; }
+      .schedule-item { padding: 17px 19px; }
+      .places { grid-template-columns: 1fr; gap: 15px; }
+      .place-visual, .salon-visual { min-height: 280px; }
+      .place-visual img { height: 280px; }
+      .place-copy { padding: 21px 20px 23px; }
+      .place h3 { font-size: 23px; }
+      .gallery { padding-block: 55px 62px; }
+      .gallery-head { display: block; margin-bottom: 20px; }
+      .gallery-head p { margin-top: 10px; }
+      .gallery-grid { gap: 10px; }
+      .gallery-card figcaption { padding: 8px 9px; font-size: 8px; letter-spacing: .08em; }
+      .people { padding-block: 58px 63px; }
       .families { grid-template-columns: 1fr; }
       .family + .family { border-left: 0; border-top: 1px solid var(--line); }
-      .family { padding-block: 19px; }
+      .family { padding-block: 18px; }
+      .rsvp { padding: 47px 19px 51px; }
     }
-    @media (max-width: 390px) {
-      .wrap { width: calc(100% - 28px); }
-      .topline nav { gap: 10px; }
-      .topline nav a { letter-spacing: .07em; }
-      .schedule-item { gap: 13px; }
-      .schedule-time { font-size: 25px; }
-      .gallery-grid img { min-height: 170px; }
+    @media (max-width: 360px) {
+      .hero-header { width: calc(100% - 28px); }
+      .hero-nav { gap: 9px; }
+      .hero-nav a { font-size: 7px; letter-spacing: .07em; }
+      .hero-content { left: 16px; width: calc(100% - 32px); }
+      .hero h1 { font-size: 54px; }
+      .countdown-grid { grid-template-columns: repeat(4, minmax(0, 52px)); gap: 6px; }
+      .gallery-card figcaption { font-size: 7px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html.js .reveal:not(.is-visible) { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="sample-bar">Plantilla de muestra · nombres y datos ficticios</div>
-  <header class="wrap topline">
-    <a class="monogram" href="#inicio" aria-label="Valeria y Mateo, inicio">V <span>&amp;</span> M</a>
-    <nav aria-label="Navegación principal">
-      <a href="#detalles">Detalles</a>
-      <a href="#lugares">Lugares</a>
-      <a href="#confirmacion">Confirmación</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="wrap hero" id="inicio" aria-labelledby="titulo">
-      <div>
-        <div class="eyebrow">Con mucha alegría · Guadalajara, Jalisco</div>
-        <h1 id="titulo"><span>Valeria</span><span><i class="amp">&amp;</i> Mateo</span></h1>
-        <p class="hero-copy">Nos encantaría compartir contigo el comienzo de esta nueva etapa. Acompáñanos a celebrar.</p>
-        <div class="hero-date">
-          <span class="date-number">17</span>
-          <span class="date-text">Sábado<br>abril · 2027</span>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"><img src="assets/pareja-portada.webp" alt=""></div>
+      <img class="hero-main" src="assets/pareja-portada.webp" alt="Retrato completo de una pareja durante su sesión fotográfica" width="1142" height="1600" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <header class="hero-header">
+        <a class="brand" href="#inicio">Nuestra boda</a>
+        <nav class="hero-nav" aria-label="Navegación principal">
+          <a href="#detalles">Detalles</a>
+          <a href="#galeria">Fotos</a>
+          <a class="nav-confirm" href="#confirmacion">Confirmación</a>
+        </nav>
+      </header>
+      <div class="hero-content">
+        <div class="hero-kicker">Invitación editable · Guadalajara</div>
+        <h1 id="hero-title"><span>Nuestra</span><span>boda</span></h1>
+        <p class="hero-date"><time datetime="2027-04-17T17:30:00-06:00">Sábado · 17 de abril de 2027</time></p>
+        <div class="countdown" id="countdown" aria-label="Cuenta regresiva para la ceremonia">
+          <p class="countdown-caption" id="countdown-label">Falta para la ceremonia</p>
+          <div class="countdown-grid" aria-hidden="true">
+            <div class="count-unit"><strong id="count-days">—</strong><span>Días</span></div>
+            <div class="count-unit"><strong id="count-hours">—</strong><span>Horas</span></div>
+            <div class="count-unit"><strong id="count-minutes">—</strong><span>Minutos</span></div>
+            <div class="count-unit"><strong id="count-seconds">—</strong><span>Segundos</span></div>
+          </div>
         </div>
-        <a class="button" href="#detalles">Ver los detalles <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-photo">
-        <img src="assets/pareja-portada.webp" alt="Valeria y Mateo juntos en una sesión de pareja" width="1200" height="1440" fetchpriority="high">
-        <div class="photo-note">Un día para recordar</div>
+        <a class="hero-link" href="#detalles">Descubre los detalles <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="intro" id="detalles">
+    <section class="intro reveal" id="detalles">
       <div class="eyebrow">Acompáñanos</div>
       <h2>Un día, dos momentos</h2>
       <p>Primero compartiremos la ceremonia y, más tarde, levantaremos las copas para celebrar juntos.</p>
     </section>
 
     <section class="wrap details" id="lugares" aria-labelledby="lugares-titulo">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <div class="eyebrow">Sábado · 17 de abril de 2027</div>
         <h2 id="lugares-titulo">La celebración</h2>
         <p>Guadalajara, Jalisco</p>
       </div>
-      <div class="schedule" aria-label="Horario del evento">
+      <div class="schedule reveal" aria-label="Horario del evento">
         <div class="schedule-item">
           <div class="schedule-time">5:30 <small>p. m.</small></div>
           <div><div class="schedule-label">Ceremonia</div><div class="schedule-title">Templo Expiatorio</div></div>
@@ -207,8 +243,10 @@
         </div>
       </div>
       <div class="places">
-        <article class="place">
-          <img class="place-photo" src="assets/templo-expiatorio.webp" alt="Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1200" height="800" loading="lazy" decoding="async">
+        <article class="place reveal">
+          <div class="place-visual">
+            <img src="assets/templo-expiatorio.webp" alt="Vista completa del Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1067" height="1600" loading="lazy" decoding="async">
+          </div>
           <div class="place-copy">
             <div class="place-kind">Ceremonia · 5:30 p. m.</div>
             <h3>Templo Expiatorio del Santísimo Sacramento</h3>
@@ -217,11 +255,13 @@
           </div>
           <div class="credit">Foto adaptada para web: <a href="https://commons.wikimedia.org/wiki/File:TEMPLO_DEL_EXPIATORIO.jpg" target="_blank" rel="noopener noreferrer">RODRIGO MAGANA</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Conversión a WebP; esta adaptación se comparte bajo la misma licencia.</div>
         </article>
-        <article class="place">
-          <div class="salon-art" role="img" aria-label="Gráfico decorativo de muestra para el Salón Cuatro Estaciones; no es una fotografía del lugar">
-            <div class="season-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <strong>Cuatro Estaciones</strong>
-            <span>Recepción · Guadalajara</span>
+        <article class="place reveal">
+          <div class="salon-visual" role="img" aria-label="Gráfico decorativo de muestra para el Salón Cuatro Estaciones; no es una fotografía del lugar">
+            <div class="salon-mark">
+              <div class="season-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <strong>Cuatro Estaciones</strong>
+              <span>Fotografía por agregar</span>
+            </div>
           </div>
           <div class="place-copy">
             <div class="place-kind">Recepción · 8:00 p. m.</div>
@@ -234,41 +274,84 @@
       </div>
     </section>
 
-    <section class="gallery" aria-labelledby="galeria-titulo">
+    <section class="gallery reveal" id="galeria" aria-labelledby="galeria-titulo">
       <div class="wrap">
         <div class="gallery-head">
           <div><div class="eyebrow">Un poco de nosotros</div><h2 id="galeria-titulo">Nuestra sesión</h2></div>
-          <p>Un par de recuerdos para acompañar esta invitación.</p>
+          <p>Recuerdos de la sesión, presentados completos y sin recortes.</p>
         </div>
         <div class="gallery-grid">
-          <img src="assets/pareja-retrato.webp" alt="Retrato de la pareja durante su sesión" width="1200" height="1600" loading="lazy" decoding="async">
-          <img src="assets/pareja-blanco-y-negro.webp" alt="Retrato en blanco y negro de la pareja" width="1200" height="1600" loading="lazy" decoding="async">
+          <figure class="gallery-card"><img src="assets/pareja-retrato.webp" alt="Retrato completo de la pareja durante la sesión fotográfica" width="1142" height="1600" loading="lazy" decoding="async"><figcaption>Retrato de la sesión</figcaption></figure>
+          <figure class="gallery-card"><img src="assets/pareja-blanco-y-negro.webp" alt="Retrato completo en blanco y negro de la pareja" width="1142" height="1600" loading="lazy" decoding="async"><figcaption>En blanco y negro</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="wrap people" aria-labelledby="familias-titulo">
+    <section class="wrap people reveal" aria-labelledby="familias-titulo">
       <div class="eyebrow" style="text-align:center">Con el cariño de nuestras familias</div>
       <h2 id="familias-titulo">Nos acompañan</h2>
       <p class="people-intro">Junto a quienes nos han guiado y querido siempre.</p>
       <div class="families">
-        <div class="family"><div class="family-label">Padres de la novia</div><p>Claudia y Ernesto Ríos</p></div>
-        <div class="family"><div class="family-label">Padres del novio</div><p>Sonia y Javier Herrera</p></div>
+        <div class="family"><div class="family-label">Padres de la novia</div><p>Agregar nombres</p></div>
+        <div class="family"><div class="family-label">Padres del novio</div><p>Agregar nombres</p></div>
       </div>
-      <div class="godparents"><div class="family-label">Padrinos de velación</div><p>Mónica y Pedro García</p></div>
+      <div class="godparents"><div class="family-label">Padrinos de velación</div><p>Agregar nombres</p></div>
     </section>
 
-    <section class="rsvp" id="confirmacion" aria-labelledby="rsvp-titulo">
+    <section class="rsvp reveal" id="confirmacion" aria-labelledby="rsvp-titulo">
       <div class="eyebrow">Nos encantará verte</div>
       <h2 id="rsvp-titulo">¿Nos acompañas?</h2>
       <p>Por favor confirma antes del 3 de abril de 2027.</p>
-      <p class="editable">Canal de confirmación: agregar teléfono, correo o enlace.</p>
+      <p class="editable">Canal de confirmación: agrega aquí teléfono, correo o enlace.</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p><strong>Plantilla editable · datos ficticios.</strong> Ejemplo de organización: 30 invitaciones · hasta 60 asistentes.</p>
-    <p>Esta página es una muestra; el canal RSVP y los detalles opcionales se completan al personalizarla.</p>
+    <p><strong>Plantilla editable · fecha y datos de muestra.</strong> Referencia de organización: 30 invitaciones · hasta 60 asistentes.</p>
+    <p>Personaliza los nombres, el canal RSVP y las opciones antes de reutilizarla.</p>
   </footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    const targetTime = new Date('2027-04-17T17:30:00-06:00').getTime();
+    const countdownLabel = document.getElementById('countdown-label');
+    const countdownParts = {
+      days: document.getElementById('count-days'),
+      hours: document.getElementById('count-hours'),
+      minutes: document.getElementById('count-minutes'),
+      seconds: document.getElementById('count-seconds')
+    };
+    function updateCountdown() {
+      const remaining = targetTime - Date.now();
+      if (remaining <= 0) {
+        Object.values(countdownParts).forEach(part => { part.textContent = '00'; });
+        countdownLabel.textContent = '¡Llegó el gran día!';
+        return;
+      }
+      const seconds = Math.floor(remaining / 1000);
+      countdownParts.days.textContent = String(Math.floor(seconds / 86400)).padStart(3, '0');
+      countdownParts.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, '0');
+      countdownParts.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      countdownParts.seconds.textContent = String(seconds % 60).padStart(2, '0');
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const revealItems = document.querySelectorAll('.reveal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+  </script>
 </body>
 </html>
