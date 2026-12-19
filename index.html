@@ -163,6 +163,27 @@
     .rsvp h2 { margin: 10px 0; }
     .rsvp p { max-width: 540px; margin: 0 auto; color: rgba(255,255,255,.8); font-size: 14px; }
     .rsvp .editable { margin-top: 13px; color: rgba(255,255,255,.62); font-size: 11px; }
+    .rsvp-form { width: min(100%, 660px); margin: 26px auto 0; padding: clamp(18px, 4vw, 28px); border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.045); text-align: left; }
+    .rsvp-attendance { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .rsvp-attendance legend, .rsvp-guest-label { color: rgba(255,255,255,.9); font-size: 11px; font-weight: 600; }
+    .rsvp-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 11px; }
+    .rsvp-choice { position: relative; display: block; min-width: 0; cursor: pointer; }
+    .rsvp-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .rsvp-choice span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.38); color: rgba(255,255,255,.85); font-size: 12px; line-height: 1.3; text-align: center; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .rsvp-choice input:checked + span { border-color: var(--white); background: var(--white); color: var(--ink); }
+    .rsvp-choice input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+    .rsvp-reply-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px; margin-top: 23px; }
+    .rsvp-stepper { display: flex; align-items: center; gap: 13px; margin-top: 10px; }
+    .rsvp-stepper-button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; background: transparent; color: var(--white); font: 300 22px/1 var(--sans); cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+    .rsvp-stepper-button:hover:not(:disabled) { background: var(--white); color: var(--ink); }
+    .rsvp-stepper-button:disabled { opacity: .38; cursor: not-allowed; }
+    .rsvp-guest-count { min-width: 26px; color: var(--white); font: 400 24px/1 var(--serif); font-variant-numeric: tabular-nums; text-align: center; }
+    .rsvp-guest-unit { color: rgba(255,255,255,.78); font-size: 12px; }
+    .rsvp-guest-note { margin: 8px 0 0 !important; color: rgba(255,255,255,.62) !important; font-size: 10px !important; }
+    .rsvp-submit { min-height: 48px; padding: 0 22px; border: 1px solid var(--white); background: var(--white); color: var(--ink); font: 600 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .rsvp-submit:hover { transform: translateY(-1px); background: transparent; color: var(--white); }
+    .rsvp-demo-note { margin: 16px 0 0 !important; max-width: none !important; color: rgba(255,255,255,.64) !important; font-size: 10px !important; }
+    .rsvp-status { min-height: 1.5em; margin: 10px 0 0 !important; max-width: none !important; color: var(--white) !important; font-size: 11px !important; }
     .footer { padding: 0 0 22px; background: var(--paper); color: var(--muted); font-size: 10px; text-align: center; }
     .footer-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; border-block: 1px solid var(--line); }
     .footer-option { min-width: 0; padding: 15px 10px; }
@@ -241,6 +262,11 @@
       .family + .family { border-left: 0; border-top: 1px solid var(--line); }
       .family { padding-block: 18px; }
       .rsvp { padding: 47px 19px 51px; }
+      .rsvp-form { margin-top: 22px; padding: 17px 15px; }
+      .rsvp-options { gap: 8px; }
+      .rsvp-choice span { padding-inline: 7px; font-size: 11px; }
+      .rsvp-reply-controls { grid-template-columns: 1fr; gap: 18px; }
+      .rsvp-submit { width: 100%; }
       .footer-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-option + .footer-option { border-left: 0; }
       .footer-option:nth-child(even) { border-left: 1px solid var(--line); }
@@ -306,10 +332,10 @@
     <section class="wrap details" id="lugares" aria-labelledby="lugares-titulo">
       <div class="section-heading reveal">
         <div class="eyebrow">Sábado · 17 de abril de 2027</div>
-        <h2 id="lugares-titulo">La celebración</h2>
+        <h2 id="lugares-titulo">Programa del día</h2>
         <p>Guadalajara, Jalisco</p>
       </div>
-      <div class="schedule reveal" aria-label="Horario del evento">
+      <div class="schedule reveal" aria-label="Programa y horarios del evento">
         <div class="schedule-item">
           <div class="schedule-time">5:30 <small>p. m.</small></div>
           <div><div class="schedule-label">Ceremonia</div><div class="schedule-title">Templo Expiatorio</div></div>
@@ -379,7 +405,30 @@
       <div class="eyebrow">Nos encantará verte</div>
       <h2 id="rsvp-titulo">¿Nos acompañas?</h2>
       <p class="editable">Fecha límite para confirmar: agregar fecha.</p>
-      <p class="editable">Canal de confirmación: agregar teléfono, correo o enlace.</p>
+      <div class="rsvp-form" aria-label="Maqueta editable de confirmación de asistencia">
+        <fieldset class="rsvp-attendance">
+          <legend>Selecciona una respuesta</legend>
+          <div class="rsvp-options">
+            <label class="rsvp-choice"><input type="radio" name="rsvp-attendance" value="yes"><span>Sí, asistiré</span></label>
+            <label class="rsvp-choice"><input type="radio" name="rsvp-attendance" value="no"><span>No podré asistir</span></label>
+          </div>
+        </fieldset>
+        <div class="rsvp-reply-controls">
+          <div class="rsvp-guest-control">
+            <span class="rsvp-guest-label" id="rsvp-guests-label">Personas que asistirán</span>
+            <div class="rsvp-stepper" role="group" aria-labelledby="rsvp-guests-label" aria-describedby="rsvp-guests-help">
+              <button class="rsvp-stepper-button" type="button" data-rsvp-step="-1" aria-label="Restar una persona" disabled>−</button>
+              <output class="rsvp-guest-count" id="rsvp-guest-count" aria-live="polite">1</output>
+              <span class="rsvp-guest-unit" id="rsvp-guest-unit">persona</span>
+              <button class="rsvp-stepper-button" type="button" data-rsvp-step="1" aria-label="Agregar una persona" disabled>+</button>
+            </div>
+            <p class="rsvp-guest-note" id="rsvp-guests-help">El cupo se ajusta según cada invitación.</p>
+          </div>
+          <button class="rsvp-submit" id="rsvp-submit" type="button">Confirmar asistencia</button>
+        </div>
+        <p class="rsvp-demo-note">Maqueta editable: esta respuesta no se envía ni se guarda.</p>
+        <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
@@ -646,6 +695,40 @@
       if (event.matches) stopCarousel();
       else startCarousel();
     });
+
+    const rsvpChoices = Array.from(document.querySelectorAll('input[name="rsvp-attendance"]'));
+    const rsvpGuestCount = document.getElementById('rsvp-guest-count');
+    const rsvpGuestUnit = document.getElementById('rsvp-guest-unit');
+    const rsvpStepButtons = Array.from(document.querySelectorAll('[data-rsvp-step]'));
+    const rsvpSubmitButton = document.getElementById('rsvp-submit');
+    const rsvpStatus = document.getElementById('rsvp-status');
+    let guestCount = 1;
+
+    function updateRsvpStepper() {
+      const canAttend = rsvpChoices.some(choice => choice.checked && choice.value === 'yes');
+      rsvpStepButtons.forEach(button => {
+        button.disabled = !canAttend || guestCount + Number(button.dataset.rsvpStep) < 1;
+      });
+    }
+
+    rsvpChoices.forEach(choice => choice.addEventListener('change', updateRsvpStepper));
+    rsvpStepButtons.forEach(button => button.addEventListener('click', () => {
+      guestCount = Math.max(1, guestCount + Number(button.dataset.rsvpStep));
+      rsvpGuestCount.textContent = String(guestCount);
+      rsvpGuestUnit.textContent = guestCount === 1 ? 'persona' : 'personas';
+      updateRsvpStepper();
+    }));
+    rsvpSubmitButton.addEventListener('click', () => {
+      const selected = rsvpChoices.find(choice => choice.checked);
+      if (!selected) {
+        rsvpStatus.textContent = 'Selecciona una respuesta para ver la maqueta.';
+        return;
+      }
+      rsvpStatus.textContent = selected.value === 'yes'
+        ? `Vista de muestra: ${guestCount} ${guestCount === 1 ? 'persona asistiría' : 'personas asistirían'}. No se envió ni guardó información.`
+        : 'Vista de muestra: se seleccionó que no podrías asistir. No se envió ni guardó información.';
+    });
+    updateRsvpStepper();
   </script>
 </body>
 </html>
