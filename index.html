@@ -83,15 +83,8 @@
     .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
     .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-    .salon-visual { position: relative; display: grid; min-height: 320px; place-items: center; overflow: hidden; background: #e8e3da; text-align: center; }
-    .salon-visual::before, .salon-visual::after { position: absolute; width: 220px; height: 220px; border: 1px solid #bcb5aa; border-radius: 50%; content: ""; }
-    .salon-visual::before { top: -112px; left: -46px; }
-    .salon-visual::after { right: -75px; bottom: -150px; width: 290px; height: 290px; }
-    .salon-mark { position: relative; z-index: 1; }
-    .season-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 15px; }
-    .season-dots i { width: 8px; height: 8px; border: 1px solid #6b665e; border-radius: 50%; }
-    .salon-mark strong { display: block; font: 400 27px/1.1 var(--serif); }
-    .salon-mark span { display: block; margin-top: 10px; color: var(--muted); font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
+    .salon-visual { position: relative; display: block; width: 100%; overflow: hidden; background: #e8e3da; }
+    .salon-visual img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; }
 
     .gallery { padding-block: 72px 80px; background: #eae5dc; }
     .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
@@ -349,15 +342,11 @@
           </div>
         </article>
         <article class="place reveal">
-          <div class="salon-visual" role="img" aria-label="Gráfico decorativo de muestra para el Salón Cuatro Estaciones; no es una fotografía del lugar">
-            <div class="salon-mark">
-              <div class="season-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <strong>Cuatro Estaciones</strong>
-              <span>Fotografía por agregar</span>
-            </div>
+          <div class="salon-visual">
+            <img src="assets/salon-exterior.webp" alt="Vista exterior del Salón Cuatro Estaciones en Quinta Real Guadalajara" width="1059" height="1347" loading="lazy" decoding="async">
           </div>
           <div class="place-copy">
-            <div class="place-kind">Recepción · 8:00 p. m.</div>
+            <div class="place-kind">Recepción · 8:00 p. m. · Vista exterior</div>
             <h3>Salón Cuatro Estaciones</h3>
             <address>Quinta Real Guadalajara<br>Av. México 2727, Vallarta Norte,<br>C. P. 44690, Guadalajara, Jalisco.</address>
           </div>
