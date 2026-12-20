@@ -276,26 +276,26 @@
     }
   </style>
 </head>
-<body>
+<body data-cms-site="bodas">
   <main id="inicio">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true"><img src="assets/pareja-portada.webp" alt=""></div>
-      <img class="hero-main" src="assets/pareja-portada.webp" alt="Retrato completo de una pareja durante su sesión fotográfica" width="1142" height="1600" fetchpriority="high">
+      <div class="hero-backdrop" aria-hidden="true"><img data-cms-sync="hero-photo" src="assets/pareja-portada.webp" alt=""></div>
+      <img class="hero-main" data-cms-id="hero-photo" data-cms-kind="image" data-cms-label="Foto de Portada" src="assets/pareja-portada.webp" alt="Retrato completo de una pareja durante su sesión fotográfica" width="1142" height="1600" fetchpriority="high">
       <div class="hero-shade" aria-hidden="true"></div>
       <header class="hero-header">
-        <a class="brand" href="#inicio">Nuestra boda</a>
+        <a class="brand" href="#inicio" data-cms-trigger="editor" data-cms-id="brand-copy" data-cms-label="Nombre Superior">Nuestra boda</a>
         <nav class="hero-nav" aria-label="Navegación principal">
-          <a href="#detalles">Detalles</a>
-          <a href="#galeria">Fotos</a>
-          <a class="nav-confirm" href="#confirmacion">Confirmación</a>
+          <a href="#detalles" data-cms-id="nav-1" data-cms-label="Menú 1">Detalles</a>
+          <a href="#galeria" data-cms-id="nav-2" data-cms-label="Menú 2">Fotos</a>
+          <a class="nav-confirm" href="#confirmacion" data-cms-id="nav-3" data-cms-label="Menú 3">Confirmación</a>
         </nav>
       </header>
       <div class="hero-content">
-        <div class="hero-kicker">Guadalajara · Jalisco</div>
-        <h1 id="hero-title"><span>Nuestra</span><span>boda</span></h1>
-        <p class="hero-date"><time datetime="2027-04-17T17:30:00-06:00">Sábado · 17 de abril de 2027</time></p>
+        <div class="hero-kicker" data-cms-id="hero-kicker" data-cms-label="Lugar Portada">Guadalajara · Jalisco</div>
+        <h1 id="hero-title" data-cms-id="hero-title" data-cms-label="Nombres / Título Portada" data-cms-stacked="true"><span>Nuestra</span><span>boda</span></h1>
+        <p class="hero-date" data-cms-id="hero-date" data-cms-label="Fecha Portada"><time datetime="2027-04-17T17:30:00-06:00">Sábado · 17 de abril de 2027</time></p>
         <div class="countdown" id="countdown" aria-label="Cuenta regresiva para la ceremonia">
-          <p class="countdown-caption" id="countdown-label">Falta para la ceremonia</p>
+          <p class="countdown-caption" id="countdown-label" data-cms-id="countdown-caption" data-cms-label="Texto Cuenta Regresiva">Falta para la ceremonia</p>
           <div class="countdown-grid" aria-hidden="true">
             <div class="count-unit"><strong id="count-days">—</strong><span>Días</span></div>
             <div class="count-unit"><strong id="count-hours">—</strong><span>Horas</span></div>
@@ -303,53 +303,53 @@
             <div class="count-unit"><strong id="count-seconds">—</strong><span>Segundos</span></div>
           </div>
         </div>
-        <a class="hero-link" href="#detalles">Descubre los detalles <span aria-hidden="true">↓</span></a>
+        <a class="hero-link" href="#detalles" data-cms-id="hero-link" data-cms-label="Botón Portada">Descubre los detalles <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
     <section class="intro reveal" id="detalles">
-      <div class="eyebrow">Acompáñanos</div>
-      <h2>Un día, dos momentos</h2>
-      <p>Primero compartiremos la ceremonia y, más tarde, levantaremos las copas para celebrar juntos.</p>
+      <div class="eyebrow" data-cms-id="intro-eyebrow" data-cms-label="Etiqueta Intro">Acompáñanos</div>
+      <h2 data-cms-id="intro-title" data-cms-label="Título Intro">Un día, dos momentos</h2>
+      <p data-cms-id="intro-body" data-cms-label="Mensaje de Bienvenida">Primero compartiremos la ceremonia y, más tarde, levantaremos las copas para celebrar juntos.</p>
     </section>
 
     <section class="wrap details" id="lugares" aria-labelledby="lugares-titulo">
       <div class="section-heading reveal">
-        <div class="eyebrow">Sábado · 17 de abril de 2027</div>
-        <h2 id="lugares-titulo">Programa del día</h2>
-        <p>Guadalajara, Jalisco</p>
+        <div class="eyebrow" data-cms-id="program-eyebrow" data-cms-label="Fecha Programa">Sábado · 17 de abril de 2027</div>
+        <h2 id="lugares-titulo" data-cms-id="program-title" data-cms-label="Título Programa">Programa del día</h2>
+        <p data-cms-id="program-sub" data-cms-label="Ciudad Programa">Guadalajara, Jalisco</p>
       </div>
       <div class="schedule reveal" aria-label="Programa y horarios del evento">
         <div class="schedule-item">
-          <div class="schedule-time">5:30 <small>p. m.</small></div>
-          <div><div class="schedule-label">Ceremonia</div><div class="schedule-title">Templo Expiatorio</div></div>
+          <div class="schedule-time" data-cms-id="sched-1-time" data-cms-label="Hora Ceremonia">5:30 <small>p. m.</small></div>
+          <div><div class="schedule-label" data-cms-id="sched-1-lbl" data-cms-label="Etiqueta Ceremonia">Ceremonia</div><div class="schedule-title" data-cms-id="sched-1-title" data-cms-label="Lugar Ceremonia">Templo Expiatorio</div></div>
         </div>
         <div class="schedule-item">
-          <div class="schedule-time">8:00 <small>p. m.</small></div>
-          <div><div class="schedule-label">Recepción</div><div class="schedule-title">Salón Cuatro Estaciones</div></div>
+          <div class="schedule-time" data-cms-id="sched-2-time" data-cms-label="Hora Recepción">8:00 <small>p. m.</small></div>
+          <div><div class="schedule-label" data-cms-id="sched-2-lbl" data-cms-label="Etiqueta Recepción">Recepción</div><div class="schedule-title" data-cms-id="sched-2-title" data-cms-label="Lugar Recepción">Salón Cuatro Estaciones</div></div>
         </div>
       </div>
       <div class="places">
         <article class="place reveal">
           <div class="place-visual">
-            <img src="assets/templo-expiatorio.webp" alt="Vista completa del Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1067" height="1600" loading="lazy" decoding="async">
+            <img data-cms-id="place-1-img" data-cms-kind="image" data-cms-label="Foto Ceremonia" src="assets/templo-expiatorio.webp" alt="Vista completa del Templo Expiatorio del Santísimo Sacramento en Guadalajara" width="1067" height="1600" loading="lazy" decoding="async">
           </div>
           <div class="place-copy">
-            <div class="place-kind">Ceremonia · 5:30 p. m.</div>
-            <h3>Templo Expiatorio del Santísimo Sacramento</h3>
-            <address>C. Manuel López Cotilla 935, Col. Americana,<br> C. P. 44160, Guadalajara, Jalisco.</address>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Templo+Expiatorio+del+Sant%C3%ADsimo+Sacramento+Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+            <div class="place-kind" data-cms-id="place-1-kind" data-cms-label="Detalle Ceremonia">Ceremonia · 5:30 p. m.</div>
+            <h3 data-cms-id="place-1-name" data-cms-label="Nombre Templo">Templo Expiatorio del Santísimo Sacramento</h3>
+            <address data-cms-id="place-1-addr" data-cms-label="Dirección Ceremonia">C. Manuel López Cotilla 935, Col. Americana,<br> C. P. 44160, Guadalajara, Jalisco.</address>
+            <a class="text-link" data-cms-id="place-1-map" data-cms-label="Mapa Ceremonia" href="https://www.google.com/maps/search/?api=1&amp;query=Templo+Expiatorio+del+Sant%C3%ADsimo+Sacramento+Guadalajara" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="place reveal">
           <div class="salon-visual">
-            <img src="assets/salon-exterior.webp" alt="Vista exterior del Salón Cuatro Estaciones en Quinta Real Guadalajara" width="1059" height="1347" loading="lazy" decoding="async">
+            <img data-cms-id="place-2-img" data-cms-kind="image" data-cms-label="Foto Recepción" src="assets/salon-exterior.webp" alt="Vista exterior del Salón Cuatro Estaciones en Quinta Real Guadalajara" width="1059" height="1347" loading="lazy" decoding="async">
           </div>
           <div class="place-copy">
-            <div class="place-kind">Recepción · 8:00 p. m. · Vista exterior</div>
-            <h3>Salón Cuatro Estaciones</h3>
-            <address>Quinta Real Guadalajara<br>Av. México 2727, Vallarta Norte,<br>C. P. 44690, Guadalajara, Jalisco.</address>
-            <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sal%C3%B3n%20Cuatro%20Estaciones%2C%20Quinta%20Real%20Guadalajara%2C%20Av.%20M%C3%A9xico%202727%2C%20Vallarta%20Norte%2C%2044690%20Guadalajara%2C%20Jalisco" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+            <div class="place-kind" data-cms-id="place-2-kind" data-cms-label="Detalle Recepción">Recepción · 8:00 p. m. · Vista exterior</div>
+            <h3 data-cms-id="place-2-name" data-cms-label="Nombre Salón">Salón Cuatro Estaciones</h3>
+            <address data-cms-id="place-2-addr" data-cms-label="Dirección Recepción">Quinta Real Guadalajara<br>Av. México 2727, Vallarta Norte,<br>C. P. 44690, Guadalajara, Jalisco.</address>
+            <a class="text-link" data-cms-id="place-2-map" data-cms-label="Mapa Recepción" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sal%C3%B3n%20Cuatro%20Estaciones%2C%20Quinta%20Real%20Guadalajara%2C%20Av.%20M%C3%A9xico%202727%2C%20Vallarta%20Norte%2C%2044690%20Guadalajara%2C%20Jalisco" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -358,12 +358,12 @@
     <section class="gallery reveal" id="galeria" aria-labelledby="galeria-titulo">
       <div class="wrap">
         <div class="gallery-head">
-          <div><div class="eyebrow">Un poco de nosotros</div><h2 id="galeria-titulo">Nuestra sesión</h2></div>
-          <p>Las fotos se muestran completas. Toca una para verla enfocada.</p>
+          <div><div class="eyebrow" data-cms-id="gal-eyebrow" data-cms-label="Etiqueta Galería">Un poco de nosotros</div><h2 id="galeria-titulo" data-cms-id="gal-title" data-cms-label="Título Galería">Nuestra sesión</h2></div>
+          <p data-cms-id="gal-desc" data-cms-label="Descripción Galería">Las fotos se muestran completas. Toca una para verla enfocada.</p>
         </div>
         <div class="gallery-grid" aria-label="Fotografías de la sesión de pareja">
-          <figure class="gallery-card"><button class="gallery-photo-button" type="button" data-photo-button aria-haspopup="dialog"><img src="assets/pareja-retrato.webp" alt="Retrato completo de la pareja durante su sesión fotográfica" width="1142" height="1600" loading="lazy" decoding="async"></button></figure>
-          <figure class="gallery-card"><button class="gallery-photo-button" type="button" data-photo-button aria-haspopup="dialog"><img src="assets/pareja-blanco-y-negro.webp" alt="Retrato completo en blanco y negro de la pareja durante su sesión" width="1142" height="1600" loading="lazy" decoding="async"></button></figure>
+          <figure class="gallery-card"><button class="gallery-photo-button" type="button" data-photo-button aria-haspopup="dialog"><img data-cms-id="gal-card-1" data-cms-kind="image" data-cms-label="Foto Sesión 1" src="assets/pareja-retrato.webp" alt="Retrato completo de la pareja durante su sesión fotográfica" width="1142" height="1600" loading="lazy" decoding="async"></button></figure>
+          <figure class="gallery-card"><button class="gallery-photo-button" type="button" data-photo-button aria-haspopup="dialog"><img data-cms-id="gal-card-2" data-cms-kind="image" data-cms-label="Foto Sesión 2" src="assets/pareja-blanco-y-negro.webp" alt="Retrato completo en blanco y negro de la pareja durante su sesión" width="1142" height="1600" loading="lazy" decoding="async"></button></figure>
         </div>
         <div class="gallery-more-wrap">
           <button class="gallery-more" id="gallery-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gallery-dialog">Ver más fotos</button>
@@ -372,21 +372,21 @@
     </section>
 
     <section class="wrap people reveal" aria-labelledby="familias-titulo">
-      <div class="eyebrow" style="text-align:center">Con el cariño de nuestras familias</div>
-      <h2 id="familias-titulo">Nos acompañan</h2>
-      <p class="people-intro">Junto a quienes nos han guiado y querido siempre.</p>
+      <div class="eyebrow" style="text-align:center" data-cms-id="fam-eyebrow" data-cms-label="Etiqueta Familias">Con el cariño de nuestras familias</div>
+      <h2 id="familias-titulo" data-cms-id="fam-title" data-cms-label="Título Familias">Nos acompañan</h2>
+      <p class="people-intro" data-cms-id="fam-intro" data-cms-label="Subtítulo Familias">Junto a quienes nos han guiado y querido siempre.</p>
       <div class="families">
-        <div class="family"><div class="family-label">Padres de la novia</div><p>Agregar nombres</p></div>
-        <div class="family"><div class="family-label">Padres del novio</div><p>Agregar nombres</p></div>
+        <div class="family"><div class="family-label" data-cms-id="fam-1-lbl" data-cms-label="Etiqueta Padres Novia">Padres de la novia</div><p data-cms-id="fam-1-name" data-cms-label="Padres de la Novia">Agregar nombres</p></div>
+        <div class="family"><div class="family-label" data-cms-id="fam-2-lbl" data-cms-label="Etiqueta Padres Novio">Padres del novio</div><p data-cms-id="fam-2-name" data-cms-label="Padres del Novio">Agregar nombres</p></div>
       </div>
-      <div class="godparents"><div class="family-label">Padrinos de velación</div><p>Agregar nombres</p></div>
+      <div class="godparents"><div class="family-label" data-cms-id="fam-3-lbl" data-cms-label="Etiqueta Padrinos">Padrinos de velación</div><p data-cms-id="fam-3-name" data-cms-label="Nombres Padrinos">Agregar nombres</p></div>
     </section>
 
     <section class="rsvp reveal" id="confirmacion" aria-labelledby="rsvp-titulo">
-      <div class="eyebrow">Nos encantará verte</div>
-      <h2 id="rsvp-titulo">¿Nos acompañas?</h2>
-      <p class="editable">Fecha límite para confirmar: agregar fecha.</p>
-      <div class="rsvp-form" aria-label="Maqueta editable de confirmación de asistencia">
+      <div class="eyebrow" data-cms-id="rsvp-eyebrow" data-cms-label="Etiqueta RSVP">Nos encantará verte</div>
+      <h2 id="rsvp-titulo" data-cms-id="rsvp-title" data-cms-label="Título RSVP">¿Nos acompañas?</h2>
+      <p class="editable" data-cms-id="rsvp-deadline" data-cms-label="Fecha Límite RSVP">Fecha límite para confirmar: agregar fecha.</p>
+      <div class="rsvp-form" aria-label="Confirmación de asistencia en tiempo real">
         <fieldset class="rsvp-attendance">
           <legend>Selecciona una respuesta</legend>
           <div class="rsvp-options">
@@ -403,13 +403,15 @@
               <span class="rsvp-guest-unit" id="rsvp-guest-unit">persona</span>
               <button class="rsvp-stepper-button" type="button" data-rsvp-step="1" aria-label="Agregar una persona" disabled>+</button>
             </div>
-            <p class="rsvp-guest-note" id="rsvp-guests-help">El cupo se ajusta según cada invitación.</p>
+            <p class="rsvp-guest-note" id="rsvp-guests-help" data-cms-id="rsvp-help" data-cms-label="Nota Cupo">El cupo se ajusta según cada invitación.</p>
           </div>
           <button class="rsvp-submit" id="rsvp-submit" type="button">Confirmar asistencia</button>
         </div>
         <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
       </div>
     </section>
+
+    <div id="cms-dynamic-sections"></div>
   </main>
 
   <footer class="footer">
@@ -461,7 +463,7 @@
 
   <script>
     document.documentElement.classList.add('js');
-    const targetTime = new Date('2027-04-17T17:30:00-06:00').getTime();
+    let targetTime = new Date('2027-04-17T17:30:00-06:00').getTime();
     const countdownLabel = document.getElementById('countdown-label');
     const countdownParts = {
       days: document.getElementById('count-days'),
@@ -482,6 +484,13 @@
       countdownParts.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
       countdownParts.seconds.textContent = String(seconds % 60).padStart(2, '0');
     }
+    window.__cmsSetCountdown = function (iso) {
+      const ts = new Date(iso).getTime();
+      if (!Number.isNaN(ts)) {
+        targetTime = ts;
+        updateCountdown();
+      }
+    };
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
 
@@ -506,9 +515,11 @@
     const galleryDialog = document.getElementById('gallery-dialog');
     const galleryCloseButton = document.getElementById('gallery-close');
     const carouselStage = document.getElementById('carousel-stage');
-    const carouselSlides = Array.from(document.querySelectorAll('[data-gallery-slide]'));
+    let carouselSlides = [];
     const carouselCount = document.getElementById('carousel-count');
     const carouselCurrent = carouselCount.querySelector('strong');
+    const carouselTotalSpan = carouselCount.querySelector('span');
+    const galleryKickerEl = document.querySelector('.gallery-dialog-kicker');
     const carouselAnnouncement = document.getElementById('carousel-announcement');
     const galleryProgressFill = document.getElementById('gallery-progress-fill');
     const photoDialog = document.getElementById('photo-dialog');
@@ -520,7 +531,26 @@
     let swipeStart = null;
     let suppressSlideClick = false;
 
+    function bindCarouselSlides() {
+      carouselSlides = Array.from(document.querySelectorAll('[data-gallery-slide]'));
+      if (activeCarouselIndex >= carouselSlides.length) activeCarouselIndex = 0;
+      if (carouselTotalSpan) carouselTotalSpan.textContent = `/ ${String(carouselSlides.length).padStart(2, '0')}`;
+      if (galleryKickerEl) galleryKickerEl.textContent = `Galería · ${carouselSlides.length} ${carouselSlides.length === 1 ? 'fotografía' : 'fotografías'}`;
+      carouselSlides.forEach((slide, slideIndex) => {
+        slide.onclick = () => {
+          if (suppressSlideClick) return;
+          stopCarousel();
+          if (slideIndex !== activeCarouselIndex) {
+            navigateCarousel(slideIndex);
+          } else {
+            openPhoto(slide);
+          }
+        };
+      });
+    }
+
     function showCarouselSlide(index, announce = false) {
+      if (!carouselSlides.length) return;
       activeCarouselIndex = (index + carouselSlides.length) % carouselSlides.length;
       const compact = window.matchMedia('(max-width: 640px)').matches;
       const cardWidth = Math.min(window.innerWidth * (compact ? .62 : .46), compact ? 560 : 600);
@@ -576,7 +606,7 @@
     function navigateCarousel(index) {
       const slideHadFocus = carouselStage.contains(document.activeElement);
       showCarouselSlide(index, true);
-      if (slideHadFocus) carouselSlides[activeCarouselIndex].focus({ preventScroll: true });
+      if (slideHadFocus && carouselSlides[activeCarouselIndex]) carouselSlides[activeCarouselIndex].focus({ preventScroll: true });
       startCarousel();
     }
 
@@ -645,17 +675,12 @@
     document.querySelectorAll('[data-photo-button]').forEach(button => {
       button.addEventListener('click', () => openPhoto(button));
     });
-    carouselSlides.forEach((slide, slideIndex) => {
-      slide.addEventListener('click', () => {
-        if (suppressSlideClick) return;
-        stopCarousel();
-        if (slideIndex !== activeCarouselIndex) {
-          navigateCarousel(slideIndex);
-        } else {
-          openPhoto(slide);
-        }
-      });
-    });
+    window.__cmsRefreshGallery = () => {
+      bindCarouselSlides();
+      showCarouselSlide(activeCarouselIndex);
+    };
+    bindCarouselSlides();
+
     photoDialogClose.addEventListener('click', () => photoDialog.close());
     photoDialog.addEventListener('click', event => {
       if (event.target === photoDialog) photoDialog.close();
@@ -695,14 +720,12 @@
     rsvpSubmitButton.addEventListener('click', () => {
       const selected = rsvpChoices.find(choice => choice.checked);
       if (!selected) {
-        rsvpStatus.textContent = 'Selecciona una respuesta para ver la maqueta.';
+        rsvpStatus.textContent = 'Selecciona una respuesta para continuar.';
         return;
       }
-      rsvpStatus.textContent = selected.value === 'yes'
-        ? `Vista de muestra: ${guestCount} ${guestCount === 1 ? 'persona asistiría' : 'personas asistirían'}. No se envió ni guardó información.`
-        : 'Vista de muestra: se seleccionó que no podrías asistir. No se envió ni guardó información.';
     });
     updateRsvpStepper();
   </script>
+  <script src="cms/cms-runtime.js" defer></script>
 </body>
 </html>
